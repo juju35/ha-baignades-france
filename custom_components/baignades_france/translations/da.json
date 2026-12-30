@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Badesteder i nærheden (km) · Synligt for alle brugere. Tjek skiltene før badning."
+        "description": "Badesteder i nærheden (km) · Synligt for alle brugere. Tjek skiltene før badning.",
+        "data": {
+          "bulletins": "Ministeriets meddelelser · Send badestedernes koder hvert 30. minut"
+        }
       }
     },
     "abort": {
       "already_configured": "Allerede konfigureret"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Badesteder i nærheden (km) · Synligt for alle brugere. Tjek skiltene før badning.",
+        "data": {
+          "bulletins": "Ministeriets meddelelser · Send badestedernes koder hvert 30. minut"
+        }
+      }
     }
   }
 }

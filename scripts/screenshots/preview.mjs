@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
-export async function preview(browser, mini, dark, width = 410, language = process.env.PREVIEW_LANG || "en") {
-  const page = await browser.newPage({ viewport: { width, height: 900 }, locale: 'fr-FR' });
+export async function preview(browser, mini, dark, width = 410, language = process.env.PREVIEW_LANG || 'en') {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, locale: 'fr-FR', timezoneId: 'Europe/Paris' });
   await page.setContent(
     '<style>body{margin:0}ha-card{background:white;border-radius:16px}body.dark baignades-card,body.dark baignades-mini-card{--ha-card-background:#1b2833;--primary-text-color:#eef6ff}</style>',
   );
@@ -8,7 +8,10 @@ export async function preview(browser, mini, dark, width = 410, language = proce
   await page.evaluate(
     ({ mini, dark, language }) => {
       document.body.classList.toggle('dark', dark);
-      const names = language==='en'?['Pine Beach','Fort Cove','Willow Lake','Sandy Bay','Dune Pond']:['Plage des Pins', 'Anse du Fort', 'Lac des Saules', 'Baie des Sables', 'Étang des Dunes'];
+      const names =
+        language === 'en'
+          ? ['Pine Beach', 'Fort Cove', 'Willow Lake', 'Sandy Bay', 'Dune Pond']
+          : ['Plage des Pins', 'Anse du Fort', 'Lac des Saules', 'Baie des Sables', 'Étang des Dunes'];
       const sites = names.map((name, i) => ({
         name,
         id: String(i),
@@ -23,6 +26,21 @@ export async function preview(browser, mini, dark, width = 410, language = proce
               })),
         closures: i === 1 ? [{ date: '2025-07-10', end: '2025-07-12' }] : [],
       }));
+      for (const [i, site] of sites.entries()) {
+        site.bulletin =
+          i === 2
+            ? { unavailable: true }
+            : {
+                checked: '2026-07-18T09:00:00Z',
+                season: i !== 4,
+                flagged: i === 1,
+                results: [
+                  { date: '2026-07-17', grade: ['good', 'poor', 'pending', 'fair', 'pending'][i] },
+                  { date: '2026-07-10', grade: 'good' },
+                ],
+                notices: i === 1 ? [{ date: '2026-07-17', end: null }] : [],
+              };
+      }
       window.mock = {
         language,
         themes: { darkMode: dark },

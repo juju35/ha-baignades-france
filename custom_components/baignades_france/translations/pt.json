@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Zonas balneares próximas (km) · Visível para todos os utilizadores. Consulte a sinalização antes de tomar banho."
+        "description": "Zonas balneares próximas (km) · Visível para todos os utilizadores. Consulte a sinalização antes de tomar banho.",
+        "data": {
+          "bulletins": "Boletins do ministério · Enviar os códigos dos locais a cada 30 minutos"
+        }
       }
     },
     "abort": {
       "already_configured": "Já configurado"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Zonas balneares próximas (km) · Visível para todos os utilizadores. Consulte a sinalização antes de tomar banho.",
+        "data": {
+          "bulletins": "Boletins do ministério · Enviar os códigos dos locais a cada 30 minutos"
+        }
+      }
     }
   }
 }

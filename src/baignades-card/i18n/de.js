@@ -7,5 +7,14 @@ export default {
   "visible": "Für alle Nutzer sichtbar",
   "configured": "Bereits eingerichtet",
   "details": "Details",
-  "back": "Zurück"
+  "back": "Zurück",
+  "ministry": "Ministeriumsberichte",
+  "good": "Gut",
+  "fair": "Mäßig",
+  "poor": "Schlecht",
+  "pending": "Keine Angabe",
+  "ban": "Badeverbot gemeldet",
+  "outside": "Außerhalb der Saison",
+  "checked": "Geprüft",
+  "unavailable": "Nicht verfügbar"
 };

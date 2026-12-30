@@ -7,5 +7,14 @@ export default {
   "visible": "Viditelné pro všechny uživatele",
   "configured": "Již nastaveno",
   "details": "Podrobnosti",
-  "back": "Zpět"
+  "back": "Zpět",
+  "ministry": "Zprávy ministerstva",
+  "good": "Dobrý",
+  "fair": "Průměrný",
+  "poor": "Špatný",
+  "pending": "Neuvedeno",
+  "ban": "Ohlášený zákaz",
+  "outside": "Mimo sezónu",
+  "checked": "Ověřeno",
+  "unavailable": "Nedostupné"
 };

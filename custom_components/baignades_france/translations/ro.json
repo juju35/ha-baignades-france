@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Zone de îmbăiere apropiate (km) · Vizibil pentru toți utilizatorii. Verificați indicatoarele înainte de îmbăiere."
+        "description": "Zone de îmbăiere apropiate (km) · Vizibil pentru toți utilizatorii. Verificați indicatoarele înainte de îmbăiere.",
+        "data": {
+          "bulletins": "Buletinele ministerului · Trimite codurile zonelor la fiecare 30 de minute"
+        }
       }
     },
     "abort": {
       "already_configured": "Deja configurat"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Zone de îmbăiere apropiate (km) · Vizibil pentru toți utilizatorii. Verificați indicatoarele înainte de îmbăiere.",
+        "data": {
+          "bulletins": "Buletinele ministerului · Trimite codurile zonelor la fiecare 30 de minute"
+        }
+      }
     }
   }
 }

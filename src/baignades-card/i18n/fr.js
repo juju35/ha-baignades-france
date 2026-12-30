@@ -7,5 +7,14 @@ export default {
   "visible": "Visible par tous les utilisateurs",
   "configured": "Déjà configuré",
   "details": "Détails",
-  "back": "Retour"
+  "back": "Retour",
+  "ministry": "Bulletins du ministère",
+  "good": "Bon",
+  "fair": "Moyen",
+  "poor": "Mauvais",
+  "pending": "Non renseigné",
+  "ban": "Interdiction signalée",
+  "outside": "Hors saison",
+  "checked": "Consulté le",
+  "unavailable": "Indisponible"
 };

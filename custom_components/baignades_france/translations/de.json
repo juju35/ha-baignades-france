@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Badestellen in der Nähe (km) · Für alle Nutzer sichtbar. Vor dem Baden die Hinweise vor Ort prüfen."
+        "description": "Badestellen in der Nähe (km) · Für alle Nutzer sichtbar. Vor dem Baden die Hinweise vor Ort prüfen.",
+        "data": {
+          "bulletins": "Ministeriumsberichte · Standortkennungen alle 30 Minuten senden"
+        }
       }
     },
     "abort": {
       "already_configured": "Bereits eingerichtet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Badestellen in der Nähe (km) · Für alle Nutzer sichtbar. Vor dem Baden die Hinweise vor Ort prüfen.",
+        "data": {
+          "bulletins": "Ministeriumsberichte · Standortkennungen alle 30 Minuten senden"
+        }
+      }
     }
   }
 }

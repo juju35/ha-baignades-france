@@ -7,5 +7,14 @@ export default {
   "visible": "Minden felhasználó számára látható",
   "configured": "Már beállítva",
   "details": "Részletek",
-  "back": "Vissza"
+  "back": "Vissza",
+  "ministry": "Minisztériumi jelentések",
+  "good": "Jó",
+  "fair": "Közepes",
+  "poor": "Rossz",
+  "pending": "Nincs adat",
+  "ban": "Jelzett tilalom",
+  "outside": "Szezonon kívül",
+  "checked": "Ellenőrizve",
+  "unavailable": "Nem érhető el"
 };

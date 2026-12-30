@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Balneazione nelle vicinanze (km) · Visibile a tutti gli utenti. Controlla i cartelli prima di fare il bagno."
+        "description": "Balneazione nelle vicinanze (km) · Visibile a tutti gli utenti. Controlla i cartelli prima di fare il bagno.",
+        "data": {
+          "bulletins": "Bollettini del ministero · Invia i codici dei siti ogni 30 minuti"
+        }
       }
     },
     "abort": {
       "already_configured": "Già configurato"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Balneazione nelle vicinanze (km) · Visibile a tutti gli utenti. Controlla i cartelli prima di fare il bagno.",
+        "data": {
+          "bulletins": "Bollettini del ministero · Invia i codici dei siti ogni 30 minuti"
+        }
+      }
     }
   }
 }

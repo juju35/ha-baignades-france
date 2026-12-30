@@ -7,5 +7,14 @@ export default {
   "visible": "Redzams visiem lietotājiem",
   "configured": "Jau konfigurēts",
   "details": "Detaļas",
-  "back": "Atpakaļ"
+  "back": "Atpakaļ",
+  "ministry": "Ministrijas ziņojumi",
+  "good": "Labs",
+  "fair": "Vidējs",
+  "poor": "Slikts",
+  "pending": "Nav datu",
+  "ban": "Ziņots par aizliegumu",
+  "outside": "Ārpus sezonas",
+  "checked": "Pārbaudīts",
+  "unavailable": "Nav pieejams"
 };

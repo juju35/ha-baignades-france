@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { chromium, webkit } from 'playwright';
 import { preview } from '../scripts/screenshots/preview.mjs';
 test('charter, same content, redraw, scroll and mini', async () => {
-  const browser = await (process.env.WEBKIT ? webkit : chromium).launch({executablePath:process.env.BROWSER_PATH});
+  const browser = await (process.env.WEBKIT ? webkit : chromium).launch({ executablePath: process.env.BROWSER_PATH });
   try {
     for (const mini of [false, true]) {
-      const page = await preview(browser, mini, mini, 320,'fr');
+      const page = await preview(browser, mini, mini, 320, 'fr');
       if (mini) await page.locator('[data-toggle]').click();
       assert.deepEqual(
         await page.evaluate(() => {
@@ -33,6 +33,19 @@ test('charter, same content, redraw, scroll and mini', async () => {
       );
       await page.locator("[data-site='1']").click();
       assert.match(await page.locator('.list').innerText(), /Interdictions/);
+      assert.match(await page.locator('.list').innerText(), /Interdiction signalée/);
+      assert.match(await page.locator('.list').innerText(), /Mauvais/);
+      await page.locator('[data-back]').click();
+      await page.evaluate(() => {
+        const s = window.mock.states['sensor.baignades_france'].attributes.sites[1];
+        s.bulletin.season = false;
+        s.bulletin.url = 'javascript:alert(1)';
+        window.card.hass = { ...window.mock };
+      });
+      assert.equal(await page.locator('header.alert').count(), 0);
+      await page.locator("[data-site='1']").click();
+      assert.match(await page.locator('.list').innerText(), /Hors saison/);
+      assert.equal(await page.locator('a').count(), 0);
       await page.locator('[data-back]').click();
       assert.equal(await page.locator('[data-site]').count(), 5);
       if (mini) {

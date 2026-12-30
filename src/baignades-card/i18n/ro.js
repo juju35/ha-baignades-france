@@ -7,5 +7,14 @@ export default {
   "visible": "Vizibil pentru toți utilizatorii",
   "configured": "Deja configurat",
   "details": "Detalii",
-  "back": "Înapoi"
+  "back": "Înapoi",
+  "ministry": "Buletinele ministerului",
+  "good": "Bun",
+  "fair": "Mediu",
+  "poor": "Slab",
+  "pending": "Nespecificat",
+  "ban": "Interdicție raportată",
+  "outside": "În afara sezonului",
+  "checked": "Verificat",
+  "unavailable": "Indisponibil"
 };

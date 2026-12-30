@@ -15,13 +15,17 @@ FILES = (
 
 
 async def read_csv(session, path):
+    return await download(session, BASE + path, limit=8 * 1024 * 1024, timeout=40)
+
+
+async def download(session, url, *, limit, timeout=10, params=None):
     """Bound even chunked or compressed responses."""
     data = bytearray()
-    async with session.get(BASE + path, timeout=40, allow_redirects=False) as response:
+    async with session.get(url, params=params, timeout=timeout, allow_redirects=False) as response:
         if response.status != 200:
             raise ValueError("Unexpected report status")
         async for part in response.content.iter_chunked(65536):
-            if len(data) + len(part) > 8 * 1024 * 1024:
+            if len(data) + len(part) > limit:
                 raise ValueError("Report too large")
             data.extend(part)
     return data
@@ -57,7 +61,7 @@ def measurement(value, status):
     return ("≤" if status == "Limite de détection" else "") + value
 
 
-def compare(files, lat, lon):
+def compare(files, lat, lon, *, lookup=False):
     """Join by official identifiers, including a renamed site's previous code."""
     candidates = []
     for row in rows(files[0], 13, "Précédent code unique d'identification du site de baignade"):
@@ -72,6 +76,8 @@ def compare(files, lat, lon):
     for km, row in nsmallest(5, candidates):
         key = row[3]
         sites[key] = {"id": key, "name": row[6][:100], "km": round(km, 1), "samples": [], "closures": []}
+        if lookup:
+            sites[key]["match"] = (row[2], row[8], float(row[11].replace(",", ".")), float(row[12].replace(",", ".")))
         aliases[row[4] or key] = key
     for row in rows(files[1], 11, "Date du prélèvement"):
         if (site := sites.get(aliases.get(row[3], row[3]))) and row[4] and row[9] != "Prélèvement manquant":

@@ -7,5 +7,14 @@ export default {
   "visible": "Widoczne dla wszystkich użytkowników",
   "configured": "Już skonfigurowano",
   "details": "Szczegóły",
-  "back": "Wstecz"
+  "back": "Wstecz",
+  "ministry": "Biuletyny ministerstwa",
+  "good": "Dobry",
+  "fair": "Średni",
+  "poor": "Zły",
+  "pending": "Brak danych",
+  "ban": "Zgłoszony zakaz",
+  "outside": "Poza sezonem",
+  "checked": "Sprawdzono",
+  "unavailable": "Niedostępne"
 };

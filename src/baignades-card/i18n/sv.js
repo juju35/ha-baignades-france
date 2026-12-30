@@ -7,5 +7,14 @@ export default {
   "visible": "Synligt för alla användare",
   "configured": "Redan konfigurerad",
   "details": "Detaljer",
-  "back": "Tillbaka"
+  "back": "Tillbaka",
+  "ministry": "Ministeriets rapporter",
+  "good": "Bra",
+  "fair": "Medel",
+  "poor": "Dåligt",
+  "pending": "Ej angivet",
+  "ban": "Badförbud rapporterat",
+  "outside": "Utanför säsong",
+  "checked": "Kontrollerat",
+  "unavailable": "Ej tillgängligt"
 };

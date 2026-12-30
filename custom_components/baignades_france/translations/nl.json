@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Zwemlocaties in de buurt (km) · Zichtbaar voor alle gebruikers. Controleer de borden voordat je gaat zwemmen."
+        "description": "Zwemlocaties in de buurt (km) · Zichtbaar voor alle gebruikers. Controleer de borden voordat je gaat zwemmen.",
+        "data": {
+          "bulletins": "Ministeriële berichten · Locatiecodes elke 30 minuten verzenden"
+        }
       }
     },
     "abort": {
       "already_configured": "Al ingesteld"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Zwemlocaties in de buurt (km) · Zichtbaar voor alle gebruikers. Controleer de borden voordat je gaat zwemmen.",
+        "data": {
+          "bulletins": "Ministeriële berichten · Locatiecodes elke 30 minuten verzenden"
+        }
+      }
     }
   }
 }

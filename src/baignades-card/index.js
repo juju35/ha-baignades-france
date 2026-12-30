@@ -3,6 +3,7 @@ import "./i18n/strings.js";
 import "./core.js";
 import "./scene.js";
 import "./styles.js";
+import "./bulletin.js";
 import "./card.js";
 import "./editor.js";
 import "./register.js";

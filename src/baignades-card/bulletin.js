@@ -1,0 +1,45 @@
+import { escapeText, wave } from "./core.js";
+
+export function bulletinView(t, lang, date) {
+  const when = new Intl.DateTimeFormat(lang, { dateStyle: 'short', timeStyle: 'short' });
+  const stamp = (b) => (Number.isFinite(Date.parse(b?.checked)) ? when.format(new Date(b.checked)) : '—');
+  const grade = (r) => (['good', 'poor', 'pending', 'fair'].includes(r?.grade) ? t[r.grade] : t.pending);
+  const notices = (b) => (Array.isArray(b?.notices) ? b.notices : []);
+  const samples = (b) => (Array.isArray(b?.results) ? b.results : []);
+  const flag = (b) => b?.flagged === true && b.season === true;
+  const notice = (b) => {
+    const n = notices(b)[0];
+    if (!n && !b?.flagged) return '';
+    return `<small class="${flag(b) ? 'alert' : ''}">${t.ban} · ${n ? date(n.date) : t.pending}${n?.end ? ' – ' + date(n.end) : ''}</small>`;
+  };
+  const summary = (b) => {
+    if (b.unavailable) return `<small>${t.ministry} · ${t.unavailable}</small>`;
+    const r = samples(b)[0];
+    return `<div class="summary">${r ? `<strong class="${r.grade === 'poor' ? 'alert' : ''}">${grade(r)}</strong> · ${date(r.date)}` : t.unavailable}
+   ${b.season === false ? `<small>${t.outside}</small>` : ''}${notice(b)}</div>`;
+  };
+  const details = (b) => {
+    if (!b) return '';
+    if (b.unavailable) return `<p>${t.ministry} · ${t.unavailable}</p>`;
+    const link =
+      typeof b.url === 'string' && b.url.startsWith('https://baignades.sante.gouv.fr/baignades/consultSite.do?')
+        ? `<a href="${escapeText(b.url)}" target="_blank" rel="noopener noreferrer">${t.ministry} ↗</a>`
+        : t.ministry;
+    return `<p>${link}<br>${t.checked} ${stamp(b)}${b.season === false ? ' · ' + t.outside : ''}</p>
+   ${b.partial ? `<p>${t.samples} · ${t.unavailable}</p>` : ''}
+   ${notices(b)
+     .map(
+       (n) =>
+         `<div class="tile ${flag(b) ? 'alert' : 'idle'}">${wave}<div><b>${t.ban}</b>${date(n.date)}${n.end ? ' – ' + date(n.end) : ''}</div><span>!</span></div>`,
+     )
+     .join('')}
+   ${!notices(b).length ? notice(b) : ''}
+   ${samples(b)
+     .map(
+       (r) =>
+         `<div class="tile ${r.grade === 'poor' ? 'alert' : ''}">${wave}<div><b>${date(r.date)}</b></div><span>${grade(r)}</span></div>`,
+     )
+     .join('')}`;
+  };
+  return { summary, details, flag, stamp };
+}

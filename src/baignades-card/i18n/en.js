@@ -7,5 +7,14 @@ export default {
   "visible": "Visible to all users",
   "configured": "Already configured",
   "details": "Details",
-  "back": "Back"
+  "back": "Back",
+  "ministry": "Ministry bulletins",
+  "good": "Good",
+  "fair": "Fair",
+  "poor": "Poor",
+  "pending": "Not reported",
+  "ban": "Ban reported",
+  "outside": "Outside season",
+  "checked": "Checked",
+  "unavailable": "Unavailable"
 };

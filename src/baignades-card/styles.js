@@ -20,5 +20,6 @@ button:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
 .alert i,.alert span,.alert{color:var(--red)}.idle i,.idle span,.idle{color:var(--gray)}
 @media(max-width:360px){.list{max-height:300px!important}}.list{max-height:450px;overflow:auto;scrollbar-width:thin}
 header div,.tile div{flex:1;min-width:0}
+.summary small{display:block}.summary{color:var(--ink);font-size:13px}a{color:var(--blue)}.tile span{white-space:normal;overflow-wrap:anywhere;max-width:45%}
 header button{font-size:18px;line-height:20px;padding:4px 8px}
 `;

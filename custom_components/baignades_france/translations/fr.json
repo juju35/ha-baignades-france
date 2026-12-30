@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Baignades à proximité (km) · Visible par tous les utilisateurs. Vérifiez les panneaux sur place avant la baignade."
+        "description": "Baignades à proximité (km) · Visible par tous les utilisateurs. Vérifiez les panneaux sur place avant la baignade.",
+        "data": {
+          "bulletins": "Bulletins du ministère · Envoyer les identifiants des sites toutes les 30 minutes"
+        }
       }
     },
     "abort": {
       "already_configured": "Déjà configuré"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Baignades à proximité (km) · Visible par tous les utilisateurs. Vérifiez les panneaux sur place avant la baignade.",
+        "data": {
+          "bulletins": "Bulletins du ministère · Envoyer les identifiants des sites toutes les 30 minutes"
+        }
+      }
     }
   }
 }

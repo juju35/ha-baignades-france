@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Badplatser i närheten (km) · Synligt för alla användare. Kontrollera skyltarna före bad."
+        "description": "Badplatser i närheten (km) · Synligt för alla användare. Kontrollera skyltarna före bad.",
+        "data": {
+          "bulletins": "Ministeriets rapporter · Skicka badplatskoder var 30:e minut"
+        }
       }
     },
     "abort": {
       "already_configured": "Redan konfigurerad"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Badplatser i närheten (km) · Synligt för alla användare. Kontrollera skyltarna före bad.",
+        "data": {
+          "bulletins": "Ministeriets rapporter · Skicka badplatskoder var 30:e minut"
+        }
+      }
     }
   }
 }

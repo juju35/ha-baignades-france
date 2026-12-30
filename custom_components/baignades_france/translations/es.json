@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Zonas de baño cercanas (km) · Visible para todos los usuarios. Consulta los carteles antes de bañarte."
+        "description": "Zonas de baño cercanas (km) · Visible para todos los usuarios. Consulta los carteles antes de bañarte.",
+        "data": {
+          "bulletins": "Boletines del ministerio · Enviar códigos de zonas cada 30 minutos"
+        }
       }
     },
     "abort": {
       "already_configured": "Ya configurado"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Zonas de baño cercanas (km) · Visible para todos los usuarios. Consulta los carteles antes de bañarte.",
+        "data": {
+          "bulletins": "Boletines del ministerio · Enviar códigos de zonas cada 30 minutos"
+        }
+      }
     }
   }
 }

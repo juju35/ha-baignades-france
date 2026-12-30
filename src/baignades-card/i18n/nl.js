@@ -7,5 +7,14 @@ export default {
   "visible": "Zichtbaar voor alle gebruikers",
   "configured": "Al ingesteld",
   "details": "Details",
-  "back": "Terug"
+  "back": "Terug",
+  "ministry": "Ministeriële berichten",
+  "good": "Goed",
+  "fair": "Matig",
+  "poor": "Slecht",
+  "pending": "Niet vermeld",
+  "ban": "Zwemverbod gemeld",
+  "outside": "Buiten het seizoen",
+  "checked": "Gecontroleerd",
+  "unavailable": "Niet beschikbaar"
 };

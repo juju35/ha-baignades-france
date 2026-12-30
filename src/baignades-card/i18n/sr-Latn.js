@@ -7,5 +7,14 @@ export default {
   "visible": "Vidljivo svim korisnicima",
   "configured": "Već podešeno",
   "details": "Detalji",
-  "back": "Nazad"
+  "back": "Nazad",
+  "ministry": "Bilteni ministarstva",
+  "good": "Dobar",
+  "fair": "Osrednji",
+  "poor": "Loš",
+  "pending": "Bez podataka",
+  "ban": "Prijavljena zabrana",
+  "outside": "Van sezone",
+  "checked": "Provereno",
+  "unavailable": "Nedostupno"
 };

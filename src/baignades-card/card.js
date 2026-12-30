@@ -1,3 +1,4 @@
+import { bulletinView } from "./bulletin.js";
 import { STRINGS } from "./i18n/strings.js";
 import { escapeText, wave } from "./core.js";
 import { scene } from "./scene.js";
@@ -94,14 +95,24 @@ export class BaignadesCard extends HTMLElement {
     const result = (r) => (r ? `E. coli ${escapeText(r.ecoli)} · ENT ${escapeText(r.enterococci)}` : t.empty);
     const year = escapeText(entity?.attributes?.report_year);
 
+    const view = bulletinView(t, lang, date);
+    const latest = sites.find((s) => s.bulletin?.checked)?.bulletin;
+    const enabled = sites.some((s) => s.bulletin);
+    const warning = (site ? [site] : sites).some((s) => view.flag(s.bulletin));
+    const subtitle = enabled
+      ? latest
+        ? t.checked + ' ' + view.stamp(latest)
+        : t.unavailable
+      : t.samples + ' · ' + year;
     const toggle = this.mini
       ? `<button data-toggle aria-label="${t.details}" aria-expanded="${!!this.open}">${this.open ? '−' : '+'}</button>`
       : '';
-    let html = `<article class="${night ? 'dark' : ''}"><header class="${sites.length ? '' : 'idle'}">${wave}<div><b>${escapeText(site?.name || cfg.title || t.near)}</b><small>${site ? num.format(site.km) + ' km' : sites.length ? t.samples + ' · ' + year : t.empty}</small></div><span>${site ? year : available ? sites.length : '—'}</span>${toggle}</header>${scene(night, !sites.length)}`;
+    let html = `<article class="${night ? 'dark' : ''}"><header class="${warning ? 'alert' : sites.length ? '' : 'idle'}">${wave}<div><b>${escapeText(site?.name || cfg.title || t.near)}</b><small>${site ? num.format(site.km) + ' km' : sites.length ? subtitle : t.empty}</small></div><span>${warning ? '!' : site ? (site.bulletin ? 'ARS' : year) : available ? sites.length : '—'}</span>${toggle}</header>${scene(night, warning)}`;
     if (!this.mini || this.open) {
       let body = '';
       if (site) {
         body =
+          view.details(site.bulletin) +
           `<p>${t.samples} · ${year}</p>` +
           site.samples
             .map(
@@ -122,6 +133,8 @@ export class BaignadesCard extends HTMLElement {
           sites
             .map((s) => {
               const r = s.samples[0];
+              if (s.bulletin)
+                return `<div tabindex="0" role="button" class="tile ${view.flag(s.bulletin) ? 'alert' : s.bulletin.unavailable ? 'idle' : ''}" data-site="${escapeText(s.id)}">${wave}<div><b>${escapeText(s.name)}</b>${view.summary(s.bulletin)}</div><span>${num.format(s.km)} km ›</span></div>`;
               return `<div tabindex="0" role="button" class="tile ${r ? '' : 'idle'}" data-site="${escapeText(s.id)}">${wave}<div><b>${escapeText(s.name)}</b>${result(r)}<br><small>${r ? date(r.date) + ' · 100 mL' : ''}</small>
               ${s.closures.length ? `<br><small class="alert">${t.closures} · ${date(s.closures[0].date)}</small>` : ''}</div><span>${num.format(s.km)} km ›</span></div>`;
             })

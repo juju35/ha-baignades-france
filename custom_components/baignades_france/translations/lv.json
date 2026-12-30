@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Tuvākās peldvietas (km) · Redzams visiem lietotājiem. Pirms peldes pārbaudiet norādes."
+        "description": "Tuvākās peldvietas (km) · Redzams visiem lietotājiem. Pirms peldes pārbaudiet norādes.",
+        "data": {
+          "bulletins": "Ministrijas ziņojumi · Sūtīt peldvietu kodus ik pēc 30 minūtēm"
+        }
       }
     },
     "abort": {
       "already_configured": "Jau konfigurēts"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Tuvākās peldvietas (km) · Redzams visiem lietotājiem. Pirms peldes pārbaudiet norādes.",
+        "data": {
+          "bulletins": "Ministrijas ziņojumi · Sūtīt peldvietu kodus ik pēc 30 minūtēm"
+        }
+      }
     }
   }
 }

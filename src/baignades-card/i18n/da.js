@@ -7,5 +7,14 @@ export default {
   "visible": "Synligt for alle brugere",
   "configured": "Allerede konfigureret",
   "details": "Detaljer",
-  "back": "Tilbage"
+  "back": "Tilbage",
+  "ministry": "Ministeriets meddelelser",
+  "good": "God",
+  "fair": "Middel",
+  "poor": "Dårlig",
+  "pending": "Ikke oplyst",
+  "ban": "Badeforbud meldt",
+  "outside": "Uden for sæsonen",
+  "checked": "Kontrolleret",
+  "unavailable": "Ikke tilgængelig"
 };

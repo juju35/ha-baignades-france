@@ -3,11 +3,25 @@
     "step": {
       "user": {
         "title": "Baignades France",
-        "description": "Pobliskie kąpieliska (km) · Widoczne dla wszystkich użytkowników. Sprawdź oznakowanie przed kąpielą."
+        "description": "Pobliskie kąpieliska (km) · Widoczne dla wszystkich użytkowników. Sprawdź oznakowanie przed kąpielą.",
+        "data": {
+          "bulletins": "Biuletyny ministerstwa · Wysyłaj identyfikatory kąpielisk co 30 minut"
+        }
       }
     },
     "abort": {
       "already_configured": "Już skonfigurowano"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Pobliskie kąpieliska (km) · Widoczne dla wszystkich użytkowników. Sprawdź oznakowanie przed kąpielą.",
+        "data": {
+          "bulletins": "Biuletyny ministerstwa · Wysyłaj identyfikatory kąpielisk co 30 minut"
+        }
+      }
     }
   }
 }

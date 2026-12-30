@@ -12,7 +12,7 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/custom_components/baignades_france/brand/icon.png" alt="Baignades France" width="120"></p>
 
-Compare nearby bathing sites in France and open a site to inspect sample dates and reported closures. **This is a historical report.** Check local notices and lifeguard instructions before swimming.
+Compare nearby bathing sites in France and open a site to inspect sample dates and reported closures. Enable the Ministry feed to see this season’s published results and reported bans. **Neither a good sample nor a missing warning confirms permission to swim.** Check local notices and lifeguard instructions before swimming.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-baignades-france&category=integration)
 
@@ -26,7 +26,7 @@ Compare nearby bathing sites in France and open a site to inspect sample dates a
 ## Features
 
 ### Baignades France
-Select a site to review its five most recent published samples and up to five reported closure periods. The directory covers 2026. Both historical reports cover 2025. Missing records are shown explicitly. A past closure does not indicate a current ban.
+Select a site to review its five most recent published samples and up to five reported closure periods. The directory covers 2026. The historical reports cover 2025. Optional Ministry bulletins appear above them, with their own dates. Missing records are shown explicitly. A past closure does not indicate a current ban.
 
 ### Baignades France Mini
 Expand the header to browse sites. Click outside to collapse it.
@@ -67,6 +67,16 @@ The integration loads the dashboard cards automatically. Refresh the browser aft
 
 Open **Settings → Devices & services → Add integration → Baignades France**. The comparison uses Home Assistant’s location locally. The national data service receives no home coordinates. **All users who can read the sensor see site names and distances, which can reveal the approximate location of your home.** Consider this before confirming setup.
 
+### Ministry bulletins (optional)
+
+Select **Ministry bulletins** during setup or open **Settings → Devices & services → Baignades France → Configure**. The option is off by default. It queries the [Ministry map](https://baignades.sante.gouv.fr/baignades/navigMap.do?idCarte=fra) and up to five official site pages every 30 minutes. Requests include department and public site identifiers. They can reveal the approximate area to the provider. Home coordinates are never sent.
+
+Select a site to see its official page, the time the source was checked, individual sample dates and any reported bans. **Checked** means the integration fetched the page or map at this time. The authority may have updated it much earlier. This service is polled and has no guaranteed publication delay. Local orders may be absent or lifted before the page changes.
+
+- **Not reported** means the Ministry has listed a sample without a grade. Earlier results remain in the detail view.
+- **Ban reported** describes a published notice. An omitted end date does not establish that the ban is still in force. The red flag appears only for a map restriction during the published season.
+- **Outside season** keeps the dated notice visible without a current alert. **Unavailable** means a source or match failed. A map warning can still appear when the detail page fails.
+
 ### Dashboard cards
 
 ```yaml
@@ -87,7 +97,7 @@ entity: sensor.baignades_france
 
 ### Entities and diagnostics
 
-The sensor counts up to five sites within 100 km. Its attributes hold the report year and nearby records. Distances are straight-line kilometres. No actions, events or custom repairs are registered. Diagnostics contain the version and update success only.
+The sensor counts up to five sites within 100 km. Its attributes hold the report year and nearby records. With bulletins enabled, each site also has a `bulletin` object. Inspect `checked`, `season`, `flagged`, `results` and `notices` together. A failed lookup returns `unavailable`. A failed detail page sets `partial`. Distances are straight-line kilometres. No actions, events or custom repairs are registered. Diagnostics contain the version and update success only.
 
 ## Screenshots
 
@@ -108,7 +118,7 @@ The sensor counts up to five sites within 100 km. Its attributes hold the report
 
 ## How it works
 
-The coordinator reads three [French Ministry of Health reports](https://www.data.gouv.fr/datasets/donnees-de-rapportage-de-la-saison-balneaire-1) at setup and weekly. These are fixed editions. A new season requires an integration update. An unavailable source is reported as unavailable. A missing sample or an empty closure list tells you nothing about current swimming conditions.
+The historical comparison reads three [French Ministry of Health reports](https://www.data.gouv.fr/datasets/donnees-de-rapportage-de-la-saison-balneaire-1) at setup and weekly. These are fixed editions. New historical editions require an integration update. The optional feed queries the current calendar year automatically for sites in the directory. Coverage depends on the public map and page format. A unique match requires the same department, town, site name and nearby site coordinates. An unavailable source is reported as unavailable. A missing sample or an empty closure list tells you nothing about current swimming conditions.
 
 Sites are matched by current and previous identifiers. E. coli and intestinal enterococci (ENT) are reported per 100 mL. The ≤ symbol marks the laboratory detection limit. A dash indicates a missing value.
 
