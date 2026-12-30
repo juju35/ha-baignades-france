@@ -16,5 +16,11 @@ export default {
   "ban": "Badförbud rapporterat",
   "outside": "Utanför säsong",
   "checked": "Kontrollerat",
-  "unavailable": "Ej tillgängligt"
+  "unavailable": "Ej tillgängligt",
+  "entity": "Sensor",
+  "title": "Titel",
+  "illustration_theme": "Illustration",
+  "day": "Dag",
+  "night": "Natt",
+  "auto": "Automatiskt"
 };

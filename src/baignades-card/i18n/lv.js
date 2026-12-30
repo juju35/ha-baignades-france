@@ -16,5 +16,11 @@ export default {
   "ban": "Ziņots par aizliegumu",
   "outside": "Ārpus sezonas",
   "checked": "Pārbaudīts",
-  "unavailable": "Nav pieejams"
+  "unavailable": "Nav pieejams",
+  "entity": "Sensors",
+  "title": "Virsraksts",
+  "illustration_theme": "Ilustrācija",
+  "day": "Diena",
+  "night": "Nakts",
+  "auto": "Automātiski"
 };

@@ -16,5 +16,11 @@ export default {
   "ban": "Ban reported",
   "outside": "Outside season",
   "checked": "Checked",
-  "unavailable": "Unavailable"
+  "unavailable": "Unavailable",
+  "entity": "Sensor",
+  "title": "Title",
+  "illustration_theme": "Illustration",
+  "day": "Day",
+  "night": "Night",
+  "auto": "Automatic"
 };

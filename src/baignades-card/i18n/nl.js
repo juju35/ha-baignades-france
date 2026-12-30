@@ -16,5 +16,11 @@ export default {
   "ban": "Zwemverbod gemeld",
   "outside": "Buiten het seizoen",
   "checked": "Gecontroleerd",
-  "unavailable": "Niet beschikbaar"
+  "unavailable": "Niet beschikbaar",
+  "entity": "Sensor",
+  "title": "Titel",
+  "illustration_theme": "Illustratie",
+  "day": "Dag",
+  "night": "Nacht",
+  "auto": "Automatisch"
 };

@@ -1,5 +1,5 @@
 export const styles = `
-:host{display:block}
+:host{display:block;container-type:inline-size}
 *{box-sizing:border-box}
 ha-card{display:block;background:var(--ha-card-background,var(--card-background-color,#fff));overflow:hidden;color:var(--primary-text-color,#183346);font:14px/1.35 Roboto,-apple-system,sans-serif}
 article{--ink:var(--primary-text-color,#183346);--blue:#077697;--red:#b83039;--gray:var(--secondary-text-color,#556979)}
@@ -34,4 +34,16 @@ header span{max-width:36%;white-space:normal;overflow-wrap:anywhere}
 .summary{overflow-wrap:anywhere}
 header div{padding-top:1px}
 header span{margin-top:1px}
+@container(max-width:400px){
+  header{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:8px;row-gap:3px;padding:12px}
+  header:has(button){grid-template-columns:40px minmax(0,1fr) auto 32px}
+  header div{display:contents}
+  header i{grid-row:1/3}
+  header small{grid-row:2;grid-column:2/-1;overflow-wrap:anywhere}
+  header span{max-width:90px;padding:4px 6px}
+  header b{font-size:15px}
+  main{padding-inline:10px}
+  .tile{gap:7px;padding:9px}
+  .tile span{max-width:36%}
+}
 `;

@@ -16,5 +16,11 @@ export default {
   "ban": "Interdiction signalée",
   "outside": "Hors saison",
   "checked": "Consulté le",
-  "unavailable": "Indisponible"
+  "unavailable": "Indisponible",
+  "entity": "Capteur",
+  "title": "Titre",
+  "illustration_theme": "Illustration",
+  "day": "Jour",
+  "night": "Nuit",
+  "auto": "Automatique"
 };

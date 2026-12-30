@@ -16,5 +16,11 @@ export default {
   "ban": "Jelzett tilalom",
   "outside": "Szezonon kívül",
   "checked": "Ellenőrizve",
-  "unavailable": "Nem érhető el"
+  "unavailable": "Nem érhető el",
+  "entity": "Érzékelő",
+  "title": "Cím",
+  "illustration_theme": "Illusztráció",
+  "day": "Nappal",
+  "night": "Éjszaka",
+  "auto": "Automatikus"
 };

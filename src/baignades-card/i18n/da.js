@@ -16,5 +16,11 @@ export default {
   "ban": "Badeforbud meldt",
   "outside": "Uden for sæsonen",
   "checked": "Kontrolleret",
-  "unavailable": "Ikke tilgængelig"
+  "unavailable": "Ikke tilgængelig",
+  "entity": "Sensor",
+  "title": "Titel",
+  "illustration_theme": "Illustration",
+  "day": "Dag",
+  "night": "Nat",
+  "auto": "Automatisk"
 };

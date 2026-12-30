@@ -4,6 +4,18 @@ export async function preview(browser, mini, dark, width = 410, language = proce
   await page.setContent(
     '<style>body{margin:0}ha-card{background:white;border-radius:16px}body.dark baignades-card,body.dark baignades-mini-card{--ha-card-background:#1b2833;--primary-text-color:#eef6ff}</style>',
   );
+  await page.evaluate(() => {
+    customElements.define(
+      'ha-card',
+      class extends HTMLElement {
+        constructor() {
+          super();
+          const root = this.attachShadow({ mode: 'open' });
+          queueMicrotask(() => root.append(document.createElement('slot')));
+        }
+      },
+    );
+  });
   await page.addScriptTag({ path: resolve('custom_components/baignades_france/frontend/baignades-card.js') });
   await page.evaluate(
     ({ mini, dark, language }) => {

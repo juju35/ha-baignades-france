@@ -16,5 +16,11 @@ export default {
   "ban": "Объявлен запрет",
   "outside": "Вне сезона",
   "checked": "Проверено",
-  "unavailable": "Недоступно"
+  "unavailable": "Недоступно",
+  "entity": "Датчик",
+  "title": "Заголовок",
+  "illustration_theme": "Иллюстрация",
+  "day": "День",
+  "night": "Ночь",
+  "auto": "Автоматически"
 };

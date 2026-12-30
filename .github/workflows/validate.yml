@@ -27,8 +27,11 @@ jobs:
     name: Version consistency
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - &checkout
+        name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # The checks the release makes, before merging: a version bumped in one file only fails the release on main.
       - name: Same version everywhere, and in the changelog
@@ -43,8 +46,7 @@ jobs:
     name: Hassfest
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - *checkout
 
       - name: Hassfest validation
         uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235 # master
@@ -53,8 +55,7 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - *checkout
 
       # The frontend files are assembled from src/ (scripts/build-frontend.mjs); they are not committed.
       - name: Build the frontend
@@ -99,8 +100,7 @@ jobs:
     name: Tests (minimum Home Assistant, 2025.8.0)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - *checkout
 
       # The frontend files are assembled from src/ (scripts/build-frontend.mjs); they are not committed.
       - name: Build the frontend
@@ -114,7 +114,9 @@ jobs:
       # 0.13.269 pins homeassistant==2025.8.0, the minimum in hacs.json. Its cleanup check predates
       # the shutdown thread of pycares 4.9+, which it would report as a leaked thread.
       - name: Install dependencies
-        run: pip install pytest-homeassistant-custom-component==0.13.269 "pycares<5"
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/home-assistant/core/2025.8.0/homeassistant/package_constraints.txt -o "$RUNNER_TEMP/min-constraints.txt"
+          python -m pip install pytest-homeassistant-custom-component==0.13.269 "pycares<5" -c "$RUNNER_TEMP/min-constraints.txt"
 
       - name: Run tests
         run: pytest
@@ -123,8 +125,7 @@ jobs:
     name: Card tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - *checkout
 
       # The frontend files are assembled from src/ (scripts/build-frontend.mjs); they are not committed.
       - name: Build the frontend
@@ -140,8 +141,7 @@ jobs:
     name: Translation split
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - *checkout
 
       # The frontend files are assembled from src/ (scripts/build-frontend.mjs); they are not committed.
       - name: Build the frontend

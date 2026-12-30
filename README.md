@@ -28,8 +28,10 @@ Compare nearby bathing sites in France and open a site to inspect sample dates a
 ### Baignades France
 Select a site to review its five most recent published samples and up to five reported closure periods. The directory covers 2026. The historical reports cover 2025. Optional Ministry bulletins appear above them, with their own dates. Missing records are shown explicitly. A past closure does not indicate a current ban.
 
+The grade badge describes the sample. A separate dated warning identifies a reported ban. The lighthouse shows a red flag only for an in-season restriction on the official map. A grey flag does not confirm that swimming is permitted.
+
 ### Baignades France Mini
-Expand the header to browse sites. Click outside to collapse it.
+Use the expand button beside the title in the beach hut header to browse sites. Click outside to collapse it.
 
 ## Prerequisites
 
@@ -91,9 +93,9 @@ entity: sensor.baignades_france
 
 | Option | Default | Editor | Applies to |
 |---|---|---|---|
-| `entity` | `sensor.baignades_france` | Visual or YAML | both |
+| `entity` | First visible Baignades France sensor | Visual or YAML | both |
 | `title` | Localized heading | Visual or YAML | both |
-| `illustration_theme` | Home Assistant theme | Visual or YAML, `day` or `night` | both |
+| `illustration_theme` | Home Assistant theme | Visual or YAML, `auto`, `day` or `night` | both |
 
 ### Entities and diagnostics
 
@@ -185,6 +187,8 @@ Contributions for additional languages are welcome!
 ## License
 
 [MIT](https://github.com/juju35/ha-baignades-france/blob/main/LICENSE)
+
+Dashboard glyphs from [Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers are distributed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 ## Support
 

@@ -16,5 +16,11 @@ export default {
   "ban": "Interdicție raportată",
   "outside": "În afara sezonului",
   "checked": "Verificat",
-  "unavailable": "Indisponibil"
+  "unavailable": "Indisponibil",
+  "entity": "Senzor",
+  "title": "Titlu",
+  "illustration_theme": "Ilustrație",
+  "day": "Zi",
+  "night": "Noapte",
+  "auto": "Automat"
 };

@@ -16,5 +16,11 @@ export default {
   "ban": "Interdição comunicada",
   "outside": "Fora da época",
   "checked": "Consultado",
-  "unavailable": "Indisponível"
+  "unavailable": "Indisponível",
+  "entity": "Sensor",
+  "title": "Título",
+  "illustration_theme": "Ilustração",
+  "day": "Dia",
+  "night": "Noite",
+  "auto": "Automático"
 };

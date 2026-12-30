@@ -1,3 +1,4 @@
+import { STRINGS } from "./i18n/strings.js";
 export class BaignadesEditor extends HTMLElement {
   setConfig(config) {
     this.config = config;
@@ -11,13 +12,6 @@ export class BaignadesEditor extends HTMLElement {
     if (!this.config || !this._hass) return;
     if (!this.form) {
       this.form = document.createElement('ha-form');
-      this.form.schema = [
-        { name: 'entity', selector: { entity: { domain: 'sensor' } } },
-        { name: 'title', selector: { text: {} } },
-        { name: 'illustration_theme', selector: { select: { options: ['day', 'night'] } } },
-      ];
-      this.form.computeLabel = (field) =>
-        this._hass.localize?.('ui.panel.lovelace.editor.card.generic.' + field.name) || field.name;
       this.form.addEventListener('value-changed', (e) =>
         this.dispatchEvent(
           new CustomEvent('config-changed', {
@@ -29,7 +23,21 @@ export class BaignadesEditor extends HTMLElement {
       );
       this.append(this.form);
     }
+    const lang = this._hass.language || 'en';
+    const table = STRINGS[lang] || STRINGS[lang.split('-')[0]];
+    const t = table?.day ? table : STRINGS.en;
+    if (this.labels !== t || this.dayLabel !== t.day) {
+      this.dayLabel = t.day;
+      this.labels = t;
+      this.form.computeLabel = (field) => t[field.name];
+      const options = ['auto', 'day', 'night'].map((value) => ({ value, label: t[value] }));
+      this.form.schema = [
+        { name: 'entity', selector: { entity: { domain: 'sensor', integration: 'baignades_france' } } },
+        { name: 'title', selector: { text: {} } },
+        { name: 'illustration_theme', selector: { select: { options } } },
+      ];
+    }
     this.form.hass = this._hass;
-    this.form.data = this.config;
+    this.form.data = { illustration_theme: 'auto', ...this.config };
   }
 }

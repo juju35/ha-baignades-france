@@ -58,3 +58,55 @@ test('charter, same content, redraw, scroll and mini', async () => {
     await browser.close();
   }
 });
+test('100 unchanged updates, delayed slots, editor and page scroll', async () => {
+  const browser = await (process.env.WEBKIT ? webkit : chromium).launch({ executablePath: process.env.BROWSER_PATH });
+  try {
+    for (const mini of [false, true]) {
+      const page = await preview(browser, mini, false, 375, 'fr');
+      if (mini) await page.locator('[data-toggle]').click();
+      const result = await page.evaluate(async () => {
+        const { card, mock } = window,
+          root = card.shadowRoot;
+        const frame = () =>
+          new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        document.documentElement.style.overflowAnchor = 'none';
+        document.body.style.paddingTop = '1800px';
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        await frame();
+        const host = root.querySelector('ha-card'),
+          first = root.querySelector('.tile');
+        const observer = new MutationObserver(() => {});
+        observer.observe(root, { childList: true, attributes: true, characterData: true, subtree: true });
+        const top = window.scrollY,
+          height = host.offsetHeight;
+        for (let i = 0; i < 100; i++) {
+          mock.states['sensor.baignades_france'].attributes.sites[0].km = 1.8 + i * 1e-5;
+          card.hass = { ...mock };
+          if (i < 10 && height !== host.offsetHeight) throw Error('height changed');
+        }
+        const writes = observer.takeRecords().length;
+        observer.disconnect();
+        const stable = first === root.querySelector('.tile');
+        mock.states['sensor.baignades_france'].attributes.sites[0].km = 5;
+        card.hass = { ...mock };
+        await frame();
+        const editor = card.constructor.getConfigElement();
+        editor.setConfig({});
+        editor.hass = mock;
+        const form = editor.querySelector('ha-form');
+        return [
+          writes,
+          stable,
+          host === root.querySelector('ha-card'),
+          first !== root.querySelector('.tile'),
+          top > 0 && window.scrollY === top,
+          form.schema[2].selector.select.options[2].label,
+        ];
+      });
+      assert.deepEqual(result, [0, true, true, true, true, 'Nuit']);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});

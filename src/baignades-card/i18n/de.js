@@ -16,5 +16,11 @@ export default {
   "ban": "Badeverbot gemeldet",
   "outside": "Außerhalb der Saison",
   "checked": "Geprüft",
-  "unavailable": "Nicht verfügbar"
+  "unavailable": "Nicht verfügbar",
+  "entity": "Sensor",
+  "title": "Titel",
+  "illustration_theme": "Illustration",
+  "day": "Tag",
+  "night": "Nacht",
+  "auto": "Automatisch"
 };

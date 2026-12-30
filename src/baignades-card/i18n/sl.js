@@ -16,5 +16,11 @@ export default {
   "ban": "Prijavljena prepoved",
   "outside": "Izven sezone",
   "checked": "Preverjeno",
-  "unavailable": "Ni na voljo"
+  "unavailable": "Ni na voljo",
+  "entity": "Senzor",
+  "title": "Naslov",
+  "illustration_theme": "Ilustracija",
+  "day": "Dan",
+  "night": "Noč",
+  "auto": "Samodejno"
 };

@@ -16,5 +16,11 @@ export default {
   "ban": "Ohlášený zákaz",
   "outside": "Mimo sezónu",
   "checked": "Ověřeno",
-  "unavailable": "Nedostupné"
+  "unavailable": "Nedostupné",
+  "entity": "Senzor",
+  "title": "Název",
+  "illustration_theme": "Ilustrace",
+  "day": "Den",
+  "night": "Noc",
+  "auto": "Automaticky"
 };

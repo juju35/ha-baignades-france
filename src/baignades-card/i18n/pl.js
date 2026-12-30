@@ -16,5 +16,11 @@ export default {
   "ban": "Zgłoszony zakaz",
   "outside": "Poza sezonem",
   "checked": "Sprawdzono",
-  "unavailable": "Niedostępne"
+  "unavailable": "Niedostępne",
+  "entity": "Czujnik",
+  "title": "Tytuł",
+  "illustration_theme": "Ilustracja",
+  "day": "Dzień",
+  "night": "Noc",
+  "auto": "Automatycznie"
 };

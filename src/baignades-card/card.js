@@ -9,16 +9,16 @@ export class BaignadesCard extends HTMLElement {
     return document.createElement('baignades-card-editor');
   }
   static discover(hass) {
-    return Object.keys(hass?.states || {}).find(id=>{
-      const meta=hass.entities?.[id];
-      const attr=hass.states[id]?.attributes;
-      if(!id.startsWith('sensor.')||meta?.hidden||meta?.hidden_by||meta?.entity_category) return false;
-      return meta?.platform==='baignades_france'||(attr?.report_year && Array.isArray(attr.sites));
+    return Object.keys(hass?.states || {}).find((id) => {
+      const meta = hass.entities?.[id];
+      const attr = hass.states[id]?.attributes;
+      if (!id.startsWith('sensor.') || meta?.hidden || meta?.hidden_by || meta?.entity_category) return false;
+      return meta?.platform === 'baignades_france' || (attr?.report_year && Array.isArray(attr.sites));
     });
   }
   static getStubConfig(hass) {
-    const entity=BaignadesCard.discover(hass);
-    return entity?{entity}:{};
+    const entity = BaignadesCard.discover(hass);
+    return entity ? { entity } : {};
   }
   constructor() {
     super();
@@ -83,8 +83,8 @@ export class BaignadesCard extends HTMLElement {
     const lang = h.language || 'en';
     const table = STRINGS[lang] || STRINGS[lang.split('-')[0]];
     const t = table?.near ? table : STRINGS.en;
-    const id=cfg.entity||BaignadesCard.discover(h);
-    const entity=id?h.states[id]:undefined;
+    const id = cfg.entity || BaignadesCard.discover(h);
+    const entity = id ? h.states[id] : undefined;
     const available = entity && !['unavailable', 'unknown'].includes(entity.state);
     const sites =
       available && Array.isArray(entity.attributes.sites)
@@ -109,7 +109,15 @@ export class BaignadesCard extends HTMLElement {
         ? t.checked + ' ' + view.stamp(latest)
         : t.unavailable
       : t.samples + ' · ' + year;
-    const status = warning ? t.ban : site ? (site.bulletin ? view.badge(site.bulletin) : year) : available ? String(sites.length) : '—';
+    const status = warning
+      ? t.ban
+      : site
+        ? site.bulletin
+          ? view.badge(site.bulletin)
+          : year
+        : available
+          ? String(sites.length)
+          : '—';
     const toggle = this.mini
       ? `<button data-toggle aria-label="${t.details}" aria-expanded="${!!this.open}">${this.open ? collapse : expand}</button>`
       : '';
@@ -140,7 +148,7 @@ export class BaignadesCard extends HTMLElement {
             .map((s) => {
               const r = s.samples[0];
               if (s.bulletin)
-                return `<div tabindex="0" role="button" class="tile ${view.tone(s.bulletin)}" data-site="${escapeText(s.id)}">${wave}<div><b>${escapeText(s.name)}</b>${view.summary(s.bulletin,num.format(s.km))}</div><span>${view.badge(s.bulletin)} ›</span></div>`;
+                return `<div tabindex="0" role="button" class="tile ${view.tone(s.bulletin)}" data-site="${escapeText(s.id)}">${wave}<div><b>${escapeText(s.name)}</b>${view.summary(s.bulletin, num.format(s.km))}</div><span>${view.badge(s.bulletin)} ›</span></div>`;
               return `<div tabindex="0" role="button" class="tile ${r ? '' : 'idle'}" data-site="${escapeText(s.id)}">${wave}<div><b>${escapeText(s.name)}</b>${result(r)}<br><small>${r ? date(r.date) + ' · 100 mL' : ''}</small>
               ${s.closures.length ? `<br><small class="alert">${t.closures} · ${date(s.closures[0].date)}</small>` : ''}</div><span>${num.format(s.km)} km ›</span></div>`;
             })

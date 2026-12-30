@@ -16,5 +16,11 @@ export default {
   "ban": "Αναφέρθηκε απαγόρευση",
   "outside": "Εκτός περιόδου",
   "checked": "Έλεγχος",
-  "unavailable": "Μη διαθέσιμο"
+  "unavailable": "Μη διαθέσιμο",
+  "entity": "Αισθητήρας",
+  "title": "Τίτλος",
+  "illustration_theme": "Εικονογράφηση",
+  "day": "Ημέρα",
+  "night": "Νύχτα",
+  "auto": "Αυτόματα"
 };
