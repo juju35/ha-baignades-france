@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Близки места за къпане (km) · Видимо за всички потребители. Проверете табелите преди къпане."
+      }
+    },
+    "abort": {
+      "already_configured": "Вече е настроено"
+    }
+  }
+}

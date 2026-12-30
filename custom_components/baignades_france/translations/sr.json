@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Оближња купалишта (km) · Видљиво свим корисницима. Проверите знакове пре купања."
+      }
+    },
+    "abort": {
+      "already_configured": "Већ подешено"
+    }
+  }
+}

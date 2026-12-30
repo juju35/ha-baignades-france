@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Zone de îmbăiere apropiate (km) · Vizibil pentru toți utilizatorii. Verificați indicatoarele înainte de îmbăiere."
+      }
+    },
+    "abort": {
+      "already_configured": "Deja configurat"
+    }
+  }
+}

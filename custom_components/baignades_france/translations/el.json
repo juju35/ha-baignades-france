@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Κοντινές ακτές (km) · Ορατό σε όλους τους χρήστες. Ελέγξτε τις πινακίδες πριν κολυμπήσετε."
+      }
+    },
+    "abort": {
+      "already_configured": "Έχει ήδη ρυθμιστεί"
+    }
+  }
+}

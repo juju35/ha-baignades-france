@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Tuvākās peldvietas (km) · Redzams visiem lietotājiem. Pirms peldes pārbaudiet norādes."
+      }
+    },
+    "abort": {
+      "already_configured": "Jau konfigurēts"
+    }
+  }
+}

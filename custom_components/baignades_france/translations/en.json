@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Nearby bathing sites (km) · Visible to all users. Check local signs before swimming."
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  }
+}

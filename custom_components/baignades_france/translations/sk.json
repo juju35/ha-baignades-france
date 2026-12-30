@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Blízke kúpaliská (km) · Viditeľné pre všetkých používateľov. Pred kúpaním skontrolujte značenie."
+      }
+    },
+    "abort": {
+      "already_configured": "Už nastavené"
+    }
+  }
+}

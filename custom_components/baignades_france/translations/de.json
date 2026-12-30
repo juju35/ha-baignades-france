@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Badestellen in der Nähe (km) · Für alle Nutzer sichtbar. Vor dem Baden die Hinweise vor Ort prüfen."
+      }
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
+    }
+  }
+}

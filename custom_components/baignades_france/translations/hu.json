@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Közeli fürdőhelyek (km) · Minden felhasználó számára látható. Fürdés előtt ellenőrizze a táblákat."
+      }
+    },
+    "abort": {
+      "already_configured": "Már beállítva"
+    }
+  }
+}

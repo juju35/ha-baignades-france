@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Badesteder i nærheden (km) · Synligt for alle brugere. Tjek skiltene før badning."
+      }
+    },
+    "abort": {
+      "already_configured": "Allerede konfigureret"
+    }
+  }
+}

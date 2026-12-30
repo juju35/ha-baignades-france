@@ -1,0 +1,183 @@
+# ha-baignades-france
+
+<!-- ha-marketplace:exclude-start -->
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![HACS Validation](https://github.com/juju35/ha-baignades-france/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-baignades-france/actions/workflows/hacs.yml)
+[![Validate](https://github.com/juju35/ha-baignades-france/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-baignades-france/actions/workflows/validate.yml)
+[![Lint](https://github.com/juju35/ha-baignades-france/actions/workflows/lint.yml/badge.svg)](https://github.com/juju35/ha-baignades-france/actions/workflows/lint.yml)
+[![Release](https://img.shields.io/github/v/release/juju35/ha-baignades-france)](https://github.com/juju35/ha-baignades-france/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-baignades-france/blob/main/LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
+
+<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/custom_components/baignades_france/brand/icon.png" alt="Baignades France" width="120"></p>
+
+Compare nearby bathing sites in France and open a site to inspect sample dates and reported closures. **This is a historical report.** Check local notices and lifeguard instructions before swimming.
+
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-baignades-france&category=integration)
+
+| Card | Type | View |
+|---|---|---|
+| Baignades France | `custom:baignades-card` | Nearby sites and individual records |
+| Baignades France Mini | `custom:baignades-mini-card` | Collapsible summary and the same detail view |
+
+<p><img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/comparison.png" width="310" alt="Site comparison"> <img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/history.png" width="310" alt="Site history"></p>
+
+## Features
+
+### Baignades France
+Select a site to review its five most recent published samples and up to five reported closure periods. The directory covers 2026. Both historical reports cover 2025. Missing records are shown explicitly. A past closure does not indicate a current ban.
+
+### Baignades France Mini
+Expand the header to browse sites. Click outside to collapse it.
+
+## Prerequisites
+
+Home Assistant 2025.8 or later, an internet connection and a configured home location within 100 km of a listed site to see results.
+
+<!-- ha-marketplace:exclude-start -->
+## Installation
+
+### Via the Marketplace (recommended)
+
+Click the button below to add the repository directly:
+
+[![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-baignades-france&category=integration)
+
+Then click **Install** and restart Home Assistant.
+
+Or manually:
+
+1. Open **Settings → Marketplace → Add from link** (top right; this needs a GitHub account connected)
+2. Add `https://github.com/juju35/ha-baignades-france` — Type: **Integration**
+3. Open **Baignades France** and click **Install**
+4. Restart Home Assistant
+
+The integration loads the dashboard cards automatically. Refresh the browser after restarting Home Assistant.
+
+
+### Manual
+
+1. Download `baignades_france.zip` from the [latest release](https://github.com/juju35/ha-baignades-france/releases/latest) (the repository alone does not hold the built cards)
+2. Unzip it into `/config/custom_components/baignades_france/`
+3. Restart Home Assistant
+<!-- ha-marketplace:exclude-end -->
+
+## Configuration
+
+Open **Settings → Devices & services → Add integration → Baignades France**. The comparison uses Home Assistant’s location locally. The national data service receives no home coordinates. **All users who can read the sensor see site names and distances, which can reveal the approximate location of your home.** Consider this before confirming setup.
+
+### Dashboard cards
+
+```yaml
+type: custom:baignades-card
+entity: sensor.baignades_france
+```
+
+```yaml
+type: custom:baignades-mini-card
+entity: sensor.baignades_france
+```
+
+| Option | Default | Editor | Applies to |
+|---|---|---|---|
+| `entity` | `sensor.baignades_france` | Visual or YAML | both |
+| `title` | Localized heading | Visual or YAML | both |
+| `illustration_theme` | Home Assistant theme | Visual or YAML, `day` or `night` | both |
+
+### Entities and diagnostics
+
+The sensor counts up to five sites within 100 km. Its attributes hold the report year and nearby records. Distances are straight-line kilometres. No actions, events or custom repairs are registered. Diagnostics contain the version and update success only.
+
+## Screenshots
+
+### Comparison
+
+<img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/comparison.png" width="340" alt="comparison">
+<img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/comparison-dark.png" width="340" alt="comparison-dark">
+
+### History
+
+<img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/history.png" width="340" alt="history">
+<img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/history-dark.png" width="340" alt="history-dark">
+
+### Mini
+
+<img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/mini.png" width="340" alt="mini">
+<img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/mini-dark.png" width="340" alt="mini-dark">
+
+## How it works
+
+The coordinator reads three [French Ministry of Health reports](https://www.data.gouv.fr/datasets/donnees-de-rapportage-de-la-saison-balneaire-1) at setup and weekly. These are fixed editions. A new season requires an integration update. An unavailable source is reported as unavailable. A missing sample or an empty closure list tells you nothing about current swimming conditions.
+
+Sites are matched by current and previous identifiers. E. coli and intestinal enterococci (ENT) are reported per 100 mL. The ≤ symbol marks the laboratory detection limit. A dash indicates a missing value.
+
+To debug:
+
+```yaml
+logger:
+  logs:
+    custom_components.baignades_france: debug
+```
+
+## Development
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+npm run split
+npm run screenshots
+python scripts/check_screenshots.py
+python -m pip install -r requirements_test.txt
+python -m pytest
+```
+
+The Python integration lives in `custom_components/baignades_france`. The build assembles the modules in `src/baignades-card` into the frontend. The Screenshots workflow renders English mock data in both themes and commits the results on the PR branch.
+
+### Releasing
+
+1. Align the version in `manifest.json`, `const.py` and `BAIGNADES_CARD_VERSION` in `src/baignades-card/core.js`.
+2. Document the version and date in the [changelog](https://github.com/juju35/ha-baignades-france/blob/main/CHANGELOG.md).
+3. After merge, the owner runs the Release workflow manually.
+
+## Translations
+
+The integration and the cards follow the language of Home Assistant.
+
+| Language | Code |
+|---|---|
+| Français | `fr` |
+| English | `en` |
+| Deutsch | `de` |
+| Español | `es` |
+| Српски | `sr` |
+| Srpski (latinica) | `sr-Latn` |
+| Italiano | `it` |
+| Nederlands | `nl` |
+| Português (Portugal) | `pt` |
+| Polski | `pl` |
+| Română | `ro` |
+| Dansk | `da` |
+| Svenska | `sv` |
+| Български | `bg` |
+| Русский | `ru` |
+| Українська | `uk` |
+| Magyar | `hu` |
+| Slovenčina | `sk` |
+| Čeština | `cs` |
+| Slovenščina | `sl` |
+| Latviešu | `lv` |
+| Ελληνικά | `el` |
+
+Contributions for additional languages are welcome!
+
+## License
+
+[MIT](https://github.com/juju35/ha-baignades-france/blob/main/LICENSE)
+
+## Support
+
+If you find this project useful, you can support its development:
+
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
