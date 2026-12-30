@@ -21,5 +21,17 @@ button:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
 @media(max-width:360px){.list{max-height:300px!important}}.list{max-height:450px;overflow:auto;scrollbar-width:thin}
 header div,.tile div{flex:1;min-width:0}
 .summary small{display:block}.summary{color:var(--ink);font-size:13px}a{color:var(--blue)}.tile span{white-space:normal;overflow-wrap:anywhere;max-width:45%}
-header button{font-size:18px;line-height:20px;padding:4px 8px}
+header button{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0}
+header span{max-width:36%;white-space:normal;overflow-wrap:anywhere}
+.tile,.tile b{font-size:13px}
+.tile{--tone:var(--blue)}
+.good{--tone:#14724e}.fair{--tone:#945200}.alert{--tone:var(--red)}.idle{--tone:var(--gray)}
+.dark .good{--tone:#71e1ad}.dark .fair{--tone:#ffd089}
+.tile i,.tile span,.tile .summary{color:var(--tone)}
+.tile .summary .alert{color:var(--red)}
+.tile span,header span{text-align:center}
+.tile:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.summary{overflow-wrap:anywhere}
+header div{padding-top:1px}
+header span{margin-top:1px}
 `;

@@ -1,6 +1,6 @@
 import { bulletinView } from "./bulletin.js";
 import { STRINGS } from "./i18n/strings.js";
-import { escapeText, wave } from "./core.js";
+import { escapeText, wave, expand, collapse } from "./core.js";
 import { scene } from "./scene.js";
 import { styles } from "./styles.js";
 
@@ -8,13 +8,17 @@ export class BaignadesCard extends HTMLElement {
   static getConfigElement() {
     return document.createElement('baignades-card-editor');
   }
+  static discover(hass) {
+    return Object.keys(hass?.states || {}).find(id=>{
+      const meta=hass.entities?.[id];
+      const attr=hass.states[id]?.attributes;
+      if(!id.startsWith('sensor.')||meta?.hidden||meta?.hidden_by||meta?.entity_category) return false;
+      return meta?.platform==='baignades_france'||(attr?.report_year && Array.isArray(attr.sites));
+    });
+  }
   static getStubConfig(hass) {
-    return {
-      entity:
-        Object.keys(hass?.states || {}).find(
-          (id) => hass.states[id].attributes?.report_year && hass.states[id].attributes?.sites,
-        ) || 'sensor.baignades_france',
-    };
+    const entity=BaignadesCard.discover(hass);
+    return entity?{entity}:{};
   }
   constructor() {
     super();
@@ -57,7 +61,7 @@ export class BaignadesCard extends HTMLElement {
     else if (target.closest('[data-toggle]')) {
       this.open = !this.open;
       this.selected = null;
-    } else if (this.mini) this.reset();
+    } else if (this.mini && !target.closest('a,main')) this.reset();
     this.render();
   }
   setConfig(config) {
@@ -79,7 +83,8 @@ export class BaignadesCard extends HTMLElement {
     const lang = h.language || 'en';
     const table = STRINGS[lang] || STRINGS[lang.split('-')[0]];
     const t = table?.near ? table : STRINGS.en;
-    const entity = h.states[cfg.entity || 'sensor.baignades_france'];
+    const id=cfg.entity||BaignadesCard.discover(h);
+    const entity=id?h.states[id]:undefined;
     const available = entity && !['unavailable', 'unknown'].includes(entity.state);
     const sites =
       available && Array.isArray(entity.attributes.sites)
@@ -104,10 +109,11 @@ export class BaignadesCard extends HTMLElement {
         ? t.checked + ' ' + view.stamp(latest)
         : t.unavailable
       : t.samples + ' · ' + year;
+    const status = warning ? t.ban : site ? (site.bulletin ? view.badge(site.bulletin) : year) : available ? String(sites.length) : '—';
     const toggle = this.mini
-      ? `<button data-toggle aria-label="${t.details}" aria-expanded="${!!this.open}">${this.open ? '−' : '+'}</button>`
+      ? `<button data-toggle aria-label="${t.details}" aria-expanded="${!!this.open}">${this.open ? collapse : expand}</button>`
       : '';
-    let html = `<article class="${night ? 'dark' : ''}"><header class="${warning ? 'alert' : sites.length ? '' : 'idle'}">${wave}<div><b>${escapeText(site?.name || cfg.title || t.near)}</b><small>${site ? num.format(site.km) + ' km' : sites.length ? subtitle : t.empty}</small></div><span>${warning ? '!' : site ? (site.bulletin ? 'ARS' : year) : available ? sites.length : '—'}</span>${toggle}</header>${scene(night, warning)}`;
+    let html = `<article class="${night ? 'dark' : ''}"><header class="${warning ? 'alert' : sites.length ? '' : 'idle'}">${wave}<div><b>${escapeText(site?.name || cfg.title || t.near)}</b><small>${site ? num.format(site.km) + ' km' : sites.length ? subtitle : t.empty}</small></div><span>${status}</span>${toggle}</header>${scene(night, warning, !!this.mini && !this.open)}`;
     if (!this.mini || this.open) {
       let body = '';
       if (site) {
@@ -134,7 +140,7 @@ export class BaignadesCard extends HTMLElement {
             .map((s) => {
               const r = s.samples[0];
               if (s.bulletin)
-                return `<div tabindex="0" role="button" class="tile ${view.flag(s.bulletin) ? 'alert' : s.bulletin.unavailable ? 'idle' : ''}" data-site="${escapeText(s.id)}">${wave}<div><b>${escapeText(s.name)}</b>${view.summary(s.bulletin)}</div><span>${num.format(s.km)} km ›</span></div>`;
+                return `<div tabindex="0" role="button" class="tile ${view.tone(s.bulletin)}" data-site="${escapeText(s.id)}">${wave}<div><b>${escapeText(s.name)}</b>${view.summary(s.bulletin,num.format(s.km))}</div><span>${view.badge(s.bulletin)} ›</span></div>`;
               return `<div tabindex="0" role="button" class="tile ${r ? '' : 'idle'}" data-site="${escapeText(s.id)}">${wave}<div><b>${escapeText(s.name)}</b>${result(r)}<br><small>${r ? date(r.date) + ' · 100 mL' : ''}</small>
               ${s.closures.length ? `<br><small class="alert">${t.closures} · ${date(s.closures[0].date)}</small>` : ''}</div><span>${num.format(s.km)} km ›</span></div>`;
             })

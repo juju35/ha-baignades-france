@@ -12,11 +12,16 @@ export function bulletinView(t, lang, date) {
     if (!n && !b?.flagged) return '';
     return `<small class="${flag(b) ? 'alert' : ''}">${t.ban} · ${n ? date(n.date) : t.pending}${n?.end ? ' – ' + date(n.end) : ''}</small>`;
   };
-  const summary = (b) => {
-    if (b.unavailable) return `<small>${t.ministry} · ${t.unavailable}</small>`;
-    const r = samples(b)[0];
-    return `<div class="summary">${r ? `<strong class="${r.grade === 'poor' ? 'alert' : ''}">${grade(r)}</strong> · ${date(r.date)}` : t.unavailable}
-   ${b.season === false ? `<small>${t.outside}</small>` : ''}${notice(b)}</div>`;
+  const tone=b=>{
+    if(flag(b))return 'alert';
+    const value=samples(b)[0]?.grade;
+    return value==='good'?'good':value==='fair'?'fair':value==='poor'?'alert':'idle';
+  };
+  const badge=b=>b.unavailable||b.partial?t.unavailable:grade(samples(b)[0]);
+  const summary=(b,km)=>{
+    const r=samples(b)[0];
+    return `<div class="summary">${km} km${r?' · '+date(r.date):''}
+      ${b.season===false?`<small>${t.outside}</small>`:''}${notice(b)}</div>`;
   };
   const details = (b) => {
     if (!b) return '';
@@ -37,9 +42,9 @@ export function bulletinView(t, lang, date) {
    ${samples(b)
      .map(
        (r) =>
-         `<div class="tile ${r.grade === 'poor' ? 'alert' : ''}">${wave}<div><b>${date(r.date)}</b></div><span>${grade(r)}</span></div>`,
+         `<div class="tile ${tone({results:[r]})}">${wave}<div><b>${date(r.date)}</b></div><span>${grade(r)}</span></div>`,
      )
      .join('')}`;
   };
-  return { summary, details, flag, stamp };
+  return { summary, details, flag, stamp, tone, badge };
 }
