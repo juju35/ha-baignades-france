@@ -79,6 +79,12 @@ jobs:
         run: |
           node scripts/split-frontend.mjs
 
+      - name: Minify and precompress the split frontend
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          node scripts/minify.mjs custom_components/baignades_france
+          find custom_components/baignades_france -name '*.js' -exec gzip -9 -n -k {} +
+
       - name: Build zip and notes
         if: steps.version.outputs.exists == 'false'
         run: |

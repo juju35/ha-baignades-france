@@ -145,7 +145,7 @@ python -m pip install -r requirements_test.txt
 python -m pytest
 ```
 
-The Python integration lives in `custom_components/baignades_france`. The build assembles the modules in `src/baignades-card` into the frontend. The Screenshots workflow renders English mock data in both themes and commits the results on the PR branch.
+The Python integration lives in `custom_components/baignades_france`. The build assembles the modules in `src/baignades-card` into the frontend. The release splits the languages, minifies the JavaScript with esbuild and adds precompressed copies to the archive. The Screenshots workflow renders English mock data in both themes and commits the results on the PR branch.
 
 ### Releasing
 
