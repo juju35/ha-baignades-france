@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Blízke kúpaliská (km) · Viditeľné pre všetkých používateľov. Pred kúpaním skontrolujte značenie.",
+        "data": {
+          "bulletins": "Správy ministerstva · Odosielať kódy kúpalísk každých 30 minút"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Už nastavené"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Blízke kúpaliská (km) · Viditeľné pre všetkých používateľov. Pred kúpaním skontrolujte značenie.",
+        "data": {
+          "bulletins": "Správy ministerstva · Odosielať kódy kúpalísk každých 30 minút"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Obližnja kupališta (km) · Vidljivo svim korisnicima. Proverite znakove pre kupanja.",
+        "data": {
+          "bulletins": "Bilteni ministarstva · Šalji oznake kupališta svakih 30 minuta"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Već podešeno"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Obližnja kupališta (km) · Vidljivo svim korisnicima. Proverite znakove pre kupanja.",
+        "data": {
+          "bulletins": "Bilteni ministarstva · Šalji oznake kupališta svakih 30 minuta"
+        }
+      }
+    }
+  }
+}

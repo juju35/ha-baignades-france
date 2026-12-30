@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Blízká koupaliště (km) · Viditelné pro všechny uživatele. Před koupáním zkontrolujte značení.",
+        "data": {
+          "bulletins": "Zprávy ministerstva · Odesílat kódy koupališť každých 30 minut"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Již nastaveno"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Blízká koupaliště (km) · Viditelné pro všechny uživatele. Před koupáním zkontrolujte značení.",
+        "data": {
+          "bulletins": "Zprávy ministerstva · Odesílat kódy koupališť každých 30 minut"
+        }
+      }
+    }
+  }
+}

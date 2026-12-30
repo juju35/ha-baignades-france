@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Bližnja kopališča (km) · Vidno vsem uporabnikom. Pred kopanjem preverite oznake.",
+        "data": {
+          "bulletins": "Poročila ministrstva · Pošlji oznake kopališč vsakih 30 minut"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Že nastavljeno"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Bližnja kopališča (km) · Vidno vsem uporabnikom. Pred kopanjem preverite oznake.",
+        "data": {
+          "bulletins": "Poročila ministrstva · Pošlji oznake kopališč vsakih 30 minut"
+        }
+      }
+    }
+  }
+}

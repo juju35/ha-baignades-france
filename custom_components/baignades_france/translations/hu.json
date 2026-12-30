@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Baignades France",
+        "description": "Közeli fürdőhelyek (km) · Minden felhasználó számára látható. Fürdés előtt ellenőrizze a táblákat.",
+        "data": {
+          "bulletins": "Minisztériumi jelentések · Fürdőhelyek azonosítóinak küldése 30 percenként"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Már beállítva"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baignades France",
+        "description": "Közeli fürdőhelyek (km) · Minden felhasználó számára látható. Fürdés előtt ellenőrizze a táblákat.",
+        "data": {
+          "bulletins": "Minisztériumi jelentések · Fürdőhelyek azonosítóinak küldése 30 percenként"
+        }
+      }
+    }
+  }
+}
