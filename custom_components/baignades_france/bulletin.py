@@ -116,11 +116,19 @@ async def directory(session, dept, year):
     return payload["features"]
 
 
-async def bulletin(session, site, features, today):
+async def latest_directory(session, dept, year):
+    """The sites of this year or, before its map is published, those of the season before."""
+    for season in (year, year - 1):
+        if features := await directory(session, dept, season):
+            return season, features
+    return year, []
+
+
+async def bulletin(session, site, features, today, year):
     dept = site["match"][0]
-    a = match_site(site, features, today.year)
+    a = match_site(site, features, year)
     code = dept + a["isite"]
-    params = {"dptddass": dept, "plv": "no", "idCarte": OVERSEAS.get(dept, "fra"), "annee": today.year, "site": code}
+    params = {"dptddass": dept, "plv": "no", "idCarte": OVERSEAS.get(dept, "fra"), "annee": year, "site": code}
     url = PAGE + "?" + urlencode(params)
     item = {"url": url, "flagged": a.get("class_nat") == "I", "season": None, "results": [], "notices": []}
     if a.get("dtdebsai") and a.get("dtfinsai"):
@@ -129,7 +137,7 @@ async def bulletin(session, site, features, today):
         item["season"] = start <= today <= end
     try:
         data = await download(session, url, limit=512 * 1024)
-        item.update(await asyncio.to_thread(parse_page, data, code, today.year))
+        item.update(await asyncio.to_thread(parse_page, data, code, year))
     except ERRORS:
         item["partial"] = True
     return item
@@ -143,13 +151,19 @@ async def enrich(session, sites, now):
         dept = site["match"][0]
         if dept not in maps:
             try:
-                maps[dept] = await directory(session, dept, now.year)
+                maps[dept] = await latest_directory(session, dept, now.year)
             except ERRORS:
-                maps[dept] = []
+                maps[dept] = (now.year, [])
         try:
-            item = await bulletin(session, site, maps[dept], now.date())
+            year, features = maps[dept]
+            item = await bulletin(session, site, features, now.date(), year)
             item["checked"] = now.isoformat(timespec="minutes")
         except ERRORS:
             item = {"unavailable": True}
         output.append({**site, "bulletin": item})
     return output
+
+
+def off_season(sites):
+    """Every site answered, and none is open for bathing: nothing new is published before the next season."""
+    return bool(sites) and all(site["bulletin"].get("season") is False for site in sites)

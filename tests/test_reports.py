@@ -2,11 +2,11 @@
 
 import json
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
-from custom_components.baignades_france.api import compare, read_csv
+from custom_components.baignades_france.api import BASE, FILES, YEAR, compare, editions, newest, read_csv
 
 
 def data():
@@ -54,3 +54,42 @@ def test_translations():
     files = list(folder.glob("*.json"))
     assert len(files) == 22
     assert all(keys(json.loads(p.read_text())) == keys(json.loads((folder / "en.json").read_text())) for p in files)
+
+
+def resource(title, path):
+    return {"title": title, "url": path if "://" in path else BASE + path}
+
+
+CATALOGUE = {
+    "resources": [
+        resource("saison-balneaire-2026-liste-des-sites-de-baignade.csv", FILES[0]),
+        resource("Saison balnéaire 2025_résultats d'analyses.csv", FILES[1]),
+        resource("Saison balnéaire 2025_informations sur la saison.csv", FILES[2]),
+        resource("Saison balnéaire 2025_caractéristiques des sites de baignade.csv", "1/other.csv"),
+        resource("saison-balneaire-2025-liste-des-sites-de-baignade.csv", "1/sites-2025.csv"),
+        resource("saison-balneaire-2024-resultats-danalyses.csv", "1/samples-2024.csv"),
+        resource("saison-balneaire-2024-informations-sur-la-saison.csv", "1/seasons-2024.csv"),
+    ]
+}
+
+
+def test_newest_edition():
+    """The titles of today, then those of a season published in part, then whole."""
+    assert newest(CATALOGUE) == (YEAR, FILES)
+    samples = resource("saison-balneaire-2026-resultats-danalyses.csv", "2/samples.csv")
+    partly = {"resources": [samples, *CATALOGUE["resources"]]}
+    assert newest(partly) == (YEAR, FILES)
+    seasons = resource("Saison balnéaire 2026_informations sur la saison.csv", "2/seasons.csv")
+    whole = {"resources": [seasons, *partly["resources"]]}
+    assert newest(whole) == (2026, (FILES[0], "2/samples.csv", "2/seasons.csv"))
+    elsewhere = resource("saison-balneaire-2027-liste-des-sites-de-baignade.csv", "https://example.com/a.csv")
+    assert newest({"resources": [elsewhere, *CATALOGUE["resources"]]}) == (YEAR, FILES)
+
+
+@pytest.mark.parametrize(
+    "answer", [TimeoutError(), b"html", b"[]", b'{"resources": []}', json.dumps(CATALOGUE).encode()]
+)
+async def test_known_edition(answer):
+    """The edition of this version is read when the catalogue says nothing else."""
+    with patch("custom_components.baignades_france.api.download", side_effect=[answer]):
+        assert await editions(None) == [(YEAR, FILES)]

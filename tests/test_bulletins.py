@@ -6,7 +6,7 @@ from unittest.mock import patch
 import pytest
 from homeassistant import config_entries
 
-from custom_components.baignades_france.bulletin import enrich, match_site, parse_page
+from custom_components.baignades_france.bulletin import enrich, match_site, off_season, parse_page
 from custom_components.baignades_france.const import DOMAIN
 
 from .test_reports import data
@@ -62,6 +62,30 @@ async def test_partial():
     with patch("custom_components.baignades_france.bulletin.directory", side_effect=TimeoutError):
         result = await enrich(None, [SITE], datetime(2026, 7, 17, tzinfo=UTC))
         assert result[0]["bulletin"] == {"unavailable": True}
+
+
+async def test_winter():
+    """Before the map of the year, the last season is shown, and asked for less often."""
+    asked = []
+
+    async def directory(session, dept, year):
+        asked.append(year)
+        return [ROW] if year == 2026 else []
+
+    with (
+        patch("custom_components.baignades_france.bulletin.directory", side_effect=directory),
+        patch("custom_components.baignades_france.bulletin.download", return_value=PAGE),
+    ):
+        sites = await enrich(None, [SITE, SITE], datetime(2027, 1, 2, tzinfo=UTC))
+        assert asked == [2027, 2026]
+        assert sites[0]["bulletin"]["season"] is False
+        assert "annee=2026" in sites[0]["bulletin"]["url"]
+        assert sites[0]["bulletin"]["results"][0]["date"] == "2026-07-17"
+        assert off_season(sites)
+        summer = await enrich(None, [SITE], datetime(2026, 7, 17, tzinfo=UTC))
+        assert not off_season(summer)
+    assert not off_season([])
+    assert not off_season([{"bulletin": {"unavailable": True}}])
 
 
 async def test_toggle(hass, enable_custom_integrations):

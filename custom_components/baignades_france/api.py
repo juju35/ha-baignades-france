@@ -2,11 +2,19 @@
 
 import csv
 import io
+import json
 import math
+import re
+import unicodedata
 from datetime import datetime
 from heapq import nsmallest
 
+from aiohttp import ClientError, ClientTimeout
+
 BASE = "https://static.data.gouv.fr/resources/donnees-de-rapportage-de-la-saison-balneaire-1/"
+CATALOGUE = "https://www.data.gouv.fr/api/1/datasets/donnees-de-rapportage-de-la-saison-balneaire-1/"
+# The edition this version was written for: read when the catalogue does not answer, or lists files it cannot read.
+YEAR = 2025
 FILES = (
     "20260709-082704/liste-des-sites-de-baignade-saison-2026-opendata-v1.csv",
     "20260625-080706/saison-balneaire-2025-resultats-danalyses.csv",
@@ -14,14 +22,46 @@ FILES = (
 )
 
 
+REPORTS = ("liste des sites de baignade", "resultats d analyses", "informations sur la saison")
+
+
 async def read_csv(session, path):
     return await download(session, BASE + path, limit=8 * 1024 * 1024, timeout=40)
+
+
+def newest(catalogue):
+    """The latest site list, and the latest year published with both its samples and its closures."""
+    found = ({}, {}, {})
+    for item in catalogue["resources"]:
+        title = unicodedata.normalize("NFKD", item["title"]).encode("ascii", "ignore").decode().lower()
+        # "resultats-danalyses" and "résultats d'analyses" are the same report
+        title = re.sub(r"[^a-z0-9]+", " ", title).replace("danalyses", "d analyses")
+        year = re.search(r"\b20[0-9]{2}\b", title)
+        path = item["url"].removeprefix(BASE)
+        if not year or path == item["url"] or not re.fullmatch(r"[\w-]+/[\w.-]+\.csv", path, re.ASCII):
+            continue
+        for report, files in zip(REPORTS, found, strict=True):
+            if report in title:
+                files.setdefault(int(year[0]), path)
+    sites, samples, seasons = found
+    year = max(samples.keys() & seasons.keys())
+    return year, (sites[max(sites)], samples[year], seasons[year])
+
+
+async def editions(session):
+    """The files to read, by order of preference."""
+    pinned = (YEAR, FILES)
+    try:
+        latest = newest(json.loads(await download(session, CATALOGUE, limit=2 * 1024 * 1024, timeout=20)))
+    except (ClientError, TimeoutError, ValueError, TypeError, KeyError, AttributeError):
+        return [pinned]
+    return [latest] if latest == pinned else [latest, pinned]
 
 
 async def download(session, url, *, limit, timeout=10, params=None):
     """Bound even chunked or compressed responses."""
     data = bytearray()
-    async with session.get(url, params=params, timeout=timeout, allow_redirects=False) as response:
+    async with session.get(url, params=params, timeout=ClientTimeout(total=timeout), allow_redirects=False) as response:
         if response.status != 200:
             raise ValueError("Unexpected report status")
         async for part in response.content.iter_chunked(65536):

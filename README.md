@@ -26,12 +26,12 @@ Compare nearby bathing sites in France and open a site to inspect sample dates a
 ## Features
 
 ### Baignades France
-Select a site to review its five most recent published samples and up to five reported closure periods. The directory covers 2026. The historical reports cover 2025. Optional Ministry bulletins appear above them, with their own dates. Missing records are shown explicitly. A past closure does not indicate a current ban.
+Select a site to review its five most recent published samples and up to five reported closure periods. The site list and the historical reports are the latest editions published by the Ministry. Optional Ministry bulletins appear above them, with their own dates. Missing records are shown explicitly. A past closure does not indicate a current ban.
 
 The grade badge describes the sample. A separate dated warning identifies a reported ban. The lighthouse shows a red flag only for an in-season restriction on the official map. A grey flag does not confirm that swimming is permitted.
 
 ### Baignades France Mini
-Use the expand button beside the title in the beach hut header to browse sites. Click outside to collapse it.
+Use the round button at the top right of the beach hut header to browse sites. Click outside to collapse it.
 
 ## Prerequisites
 
@@ -71,7 +71,7 @@ Open **Settings → Devices & services → Add integration → Baignades France*
 
 ### Ministry bulletins (optional)
 
-Select **Ministry bulletins** during setup or open **Settings → Devices & services → Baignades France → Configure**. The option is off by default. It queries the [Ministry map](https://baignades.sante.gouv.fr/baignades/navigMap.do?idCarte=fra) and up to five official site pages every 30 minutes. Requests include department and public site identifiers. They can reveal the approximate area to the provider. Home coordinates are never sent.
+Select **Ministry bulletins** during setup or open **Settings → Devices & services → Baignades France → Configure**. The option is off by default. It queries the [Ministry map](https://baignades.sante.gouv.fr/baignades/navigMap.do?idCarte=fra) and up to five official site pages every 30 minutes during the bathing season, and every 12 hours once all of them are closed for the season. Before the map of a new year is published, the card shows the last season. Requests include department and public site identifiers. They can reveal the approximate area to the provider. Home coordinates are never sent.
 
 Select a site to see its official page, the time the source was checked, individual sample dates and any reported bans. **Checked** means the integration fetched the page or map at this time. The authority may have updated it much earlier. This service is polled and has no guaranteed publication delay. Local orders may be absent or lifted before the page changes.
 
@@ -120,7 +120,7 @@ The sensor counts up to five sites within 100 km. Its attributes hold the report
 
 ## How it works
 
-The historical comparison reads three [French Ministry of Health reports](https://www.data.gouv.fr/datasets/donnees-de-rapportage-de-la-saison-balneaire-1) at setup and weekly. These are fixed editions. New historical editions require an integration update. The optional feed queries the current calendar year automatically for sites in the directory. Coverage depends on the public map and page format. A unique match requires the same department, town, site name and nearby site coordinates. An unavailable source is reported as unavailable. A missing sample or an empty closure list tells you nothing about current swimming conditions.
+The historical comparison reads three [French Ministry of Health reports](https://www.data.gouv.fr/datasets/donnees-de-rapportage-de-la-saison-balneaire-1) at setup and weekly. The data.gouv.fr catalogue tells which editions are the latest. If it does not answer, or if a new file has another format, the integration reads the 2026 site list and the 2025 reports. The optional feed follows the calendar year for sites in the directory. Coverage depends on the public map and page format. A unique match requires the same department, town, site name and nearby site coordinates. An unavailable source is reported as unavailable. A missing sample or an empty closure list tells you nothing about current swimming conditions.
 
 Sites are matched by current and previous identifiers. E. coli and intestinal enterococci (ENT) are reported per 100 mL. The ≤ symbol marks the laboratory detection limit. A dash indicates a missing value.
 

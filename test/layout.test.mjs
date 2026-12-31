@@ -16,7 +16,7 @@ test('charter, same content, redraw, scroll and mini', async () => {
           list.scrollTop = 30;
           const host = q('ha-card');
           window.mock.states['sensor.baignades_france'].attributes.sites[0].km = 1.801;
-          window.card.hass = { ...window.mock };
+          window.update();
           const stable = list === q('.list');
           window.card.hass = { ...window.mock, themes: { darkMode: !window.mock.themes.darkMode } };
           return [
@@ -40,7 +40,7 @@ test('charter, same content, redraw, scroll and mini', async () => {
         const s = window.mock.states['sensor.baignades_france'].attributes.sites[1];
         s.bulletin.season = false;
         s.bulletin.url = 'javascript:alert(1)';
-        window.card.hass = { ...window.mock };
+        window.update();
       });
       assert.equal(await page.locator('header.alert').count(), 0);
       await page.locator("[data-site='1']").click();
@@ -81,14 +81,14 @@ test('100 unchanged updates, delayed slots, editor and page scroll', async () =>
           height = host.offsetHeight;
         for (let i = 0; i < 100; i++) {
           mock.states['sensor.baignades_france'].attributes.sites[0].km = 1.8 + i * 1e-5;
-          card.hass = { ...mock };
+          window.update();
           if (i < 10 && height !== host.offsetHeight) throw Error('height changed');
         }
         const writes = observer.takeRecords().length;
         observer.disconnect();
         const stable = first === root.querySelector('.tile');
         mock.states['sensor.baignades_france'].attributes.sites[0].km = 5;
-        card.hass = { ...mock };
+        window.update();
         await frame();
         const editor = card.constructor.getConfigElement();
         editor.setConfig({});
@@ -104,6 +104,40 @@ test('100 unchanged updates, delayed slots, editor and page scroll', async () =>
         ];
       });
       assert.deepEqual(result, [0, true, true, true, true, 'Nuit']);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
+test('90 px header, keyboard focus and no work for the other entities', async () => {
+  const browser = await (process.env.WEBKIT ? webkit : chromium).launch({ executablePath: process.env.BROWSER_PATH });
+  try {
+    for (const width of [320, 375, 520]) {
+      const page = await preview(browser, true, false, width, 'fr');
+      const read = () =>
+        page.evaluate(() => {
+          const { shadowRoot: root } = window.card;
+          const box = (s) => root.querySelector(s).getBoundingClientRect();
+          return [root.querySelector('ha-card').offsetHeight, box('header').height, box('.zoom').width];
+        });
+      assert.deepEqual(await read(), [90, 90, 24]);
+      const focused = () => page.evaluate(() => Object.keys(window.card.shadowRoot.activeElement?.dataset ?? {})[0]);
+      await page.locator('[data-toggle]').press('Enter');
+      assert.equal(await focused(), 'toggle');
+      await page.locator("[data-site='1']").press('Enter');
+      assert.equal(await focused(), 'back');
+      await page.locator('[data-back]').press('Enter');
+      assert.equal(await page.evaluate(() => window.card.shadowRoot.activeElement?.dataset.site), '1');
+      const reads = await page.evaluate(() => {
+        let count = 0;
+        const state = window.mock.states['sensor.baignades_france'];
+        const { attributes } = state;
+        Object.defineProperty(state, 'attributes', { get: () => (count++, attributes) });
+        for (let i = 0; i < 100; i++) window.card.hass = { ...window.mock, states: { ...window.mock.states, x: { i } } };
+        return count;
+      });
+      assert.equal(reads, 0);
       await page.close();
     }
   } finally {
