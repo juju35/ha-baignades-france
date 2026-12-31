@@ -3,6 +3,8 @@ from unittest.mock import patch
 import pytest
 from homeassistant.components import http
 
+from custom_components.baignades_france.api import FILES, YEAR
+
 
 @pytest.fixture(autouse=True)
 def stub_frontend():
@@ -18,3 +20,10 @@ def stub_frontend():
                 yield add_js
         else:
             yield add_js
+
+
+@pytest.fixture(autouse=True)
+def known_edition():
+    """No test asks data.gouv.fr for its catalogue."""
+    with patch("custom_components.baignades_france.coordinator.editions", return_value=[(YEAR, FILES)]) as editions:
+        yield editions

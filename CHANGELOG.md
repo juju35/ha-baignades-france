@@ -1,12 +1,9 @@
 # Changelog
 
-## 1.0.0 - 2026-12-30
+## 1.0.0 - 2026-12-31
 
 ### Features
-
-- Show a lighthouse and a beach hut with day and night lighting, separate sample grades from ban notices and discover renamed sensors.
-
-- Add optional Ministry map notices, dated sample grades and official site links with independent failure handling.
-
-- Compare nearby bathing sites from the 2026 directory and inspect the 2025 sample and closure reports.
-- Include full and mini dashboard cards, visual configuration and 22 languages.
+- **Bathing sites near home**: compare the five nearest beaches and lakes, with their latest samples and past closures.
+- **New editions by themselves**: the integration reads the latest site list and reports published on data.gouv.fr.
+- **Ministry bulletins** (optional): the results of the season, the bans reported and a link to the official page of each site. Outside the season, the last one stays shown and is asked for less often.
+- **Full and mini cards** with an illustrated beach, by day and by night, visual editors and 22 languages.

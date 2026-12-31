@@ -16,6 +16,9 @@ export class BaignadesCard extends HTMLElement {
       return meta?.platform === 'baignades_france' || (attr?.report_year && Array.isArray(attr.sites));
     });
   }
+  getGridOptions() {
+    return this.mini && !this.open ? { columns: 6, min_columns: 6 } : { columns: 12, min_columns: 6 };
+  }
   static getStubConfig(hass) {
     const entity = BaignadesCard.discover(hass);
     return entity ? { entity } : {};
@@ -46,6 +49,7 @@ export class BaignadesCard extends HTMLElement {
   disconnectedCallback() {
     document.removeEventListener('click', this.outside);
     this.reset();
+    this.render();
   }
   reset() {
     this.open = false;
@@ -57,6 +61,7 @@ export class BaignadesCard extends HTMLElement {
     if (row) {
       this.offset = this.hostCard.querySelector('.list').scrollTop;
       this.selected = row.dataset.site;
+      this.left = this.selected;
     } else if (target.closest('[data-back]')) this.selected = null;
     else if (target.closest('[data-toggle]')) {
       this.open = !this.open;
@@ -65,16 +70,50 @@ export class BaignadesCard extends HTMLElement {
     this.render();
   }
   setConfig(config) {
+    this.shown = null;
     if (config.entity !== this._config?.entity) this.reset();
     this._config = config;
     this.render();
   }
   set hass(value) {
     this._hass = value;
+    if (!this._config) return;
+    // Home Assistant sends its states several times a second: nothing is computed while those shown are the same.
+    const id = this.entityId();
+    const shown = [id, value.states?.[id], value.language, value.themes?.darkMode];
+    if (this.shown && shown.every((part, i) => part === this.shown[i])) return;
+    this.shown = shown;
     this.render();
+  }
+  get hass() {
+    return this._hass;
+  }
+  // The entity of the options, or the one discovered: looked for again only when it is gone or the entities changed.
+  entityId() {
+    if (this._config.entity) return this._config.entity;
+    const { states = {}, entities } = this._hass;
+    const count = Object.keys(states).length;
+    if (!states[this.found] || this.registry !== entities || this.count !== count) {
+      this.found = BaignadesCard.discover(this._hass);
+      this.registry = entities;
+      this.count = count;
+    }
+    return this.found;
   }
   getCardSize() {
     return this.mini && !this.open ? 3 : 8;
+  }
+  // The keyboard goes on from the same place: the button pressed, « back » once a site is open, or the site left.
+  focusAgain(focused, site) {
+    const q = (selector) => this.hostCard.querySelector(selector);
+    const same = focused.matches('[data-toggle]')
+      ? q('[data-toggle]')
+      : site
+        ? q('[data-back]')
+        : [...this.hostCard.querySelectorAll('[data-site]')].find(
+            (row) => row.dataset.site === (focused.dataset.site ?? this.left),
+          );
+    same?.focus({ preventScroll: true });
   }
   render() {
     if (!this._config || !this._hass) return;
@@ -83,7 +122,7 @@ export class BaignadesCard extends HTMLElement {
     const lang = h.language || 'en';
     const table = STRINGS[lang] || STRINGS[lang.split('-')[0]];
     const t = table?.near ? table : STRINGS.en;
-    const id = cfg.entity || BaignadesCard.discover(h);
+    const id = this.entityId();
     const entity = id ? h.states[id] : undefined;
     const available = entity && !['unavailable', 'unknown'].includes(entity.state);
     const sites =
@@ -118,10 +157,11 @@ export class BaignadesCard extends HTMLElement {
         : available
           ? String(sites.length)
           : '—';
+    const zoom = this.open ? t.zoom_out : t.zoom_in;
     const toggle = this.mini
-      ? `<button data-toggle aria-label="${t.details}" aria-expanded="${!!this.open}">${this.open ? collapse : expand}</button>`
+      ? `<button class="zoom" data-toggle title="${zoom}" aria-label="${zoom}" aria-expanded="${!!this.open}">${this.open ? collapse : expand}</button>`
       : '';
-    let html = `<article class="${night ? 'dark' : ''}"><header class="${warning ? 'alert' : sites.length ? '' : 'idle'}">${wave}<div><b>${escapeText(site?.name || cfg.title || t.near)}</b><small>${site ? num.format(site.km) + ' km' : sites.length ? subtitle : t.empty}</small></div><span>${status}</span>${toggle}</header>${scene(night, warning, !!this.mini && !this.open)}`;
+    let html = `<article class="${h.themes?.darkMode ? 'dark' : ''}"><header class="${night ? 'night' : 'day'} ${warning ? 'alert' : sites.length ? '' : 'idle'}">${scene(night, warning, !!this.mini && !this.open)}${wave}<div><b>${escapeText(site?.name || cfg.title || t.near)}</b><small>${site ? num.format(site.km) + ' km' : sites.length ? subtitle : t.empty}</small></div><span>${status}</span>${toggle}</header>`;
     if (!this.mini || this.open) {
       let body = '';
       if (site) {
@@ -162,9 +202,11 @@ export class BaignadesCard extends HTMLElement {
       site?.id === this.previous ? this.hostCard.querySelector('.list')?.scrollTop : site ? 0 : this.offset;
     this.previous = site?.id;
     this.last = html;
+    const focused = this.shadowRoot.activeElement;
     this.hostCard.innerHTML = html;
     const list = this.hostCard.querySelector('.list');
     if (list) list.scrollTop = scroll || 0;
+    if (focused) this.focusAgain(focused, site);
   }
 }
 export class BaignadesMiniCard extends BaignadesCard {

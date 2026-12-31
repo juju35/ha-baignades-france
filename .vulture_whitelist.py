@@ -13,3 +13,4 @@ async_get_config_entry_diagnostics  # unused function (custom_components/baignad
 async_setup_entry  # unused function (custom_components/baignades_france/sensor.py:9)
 _.native_value  # unused property (custom_components/baignades_france/sensor.py:19)
 _.extra_state_attributes  # unused property (custom_components/baignades_france/sensor.py:23)
+_.update_interval  # unused attribute (custom_components/baignades_france/coordinator.py:69)

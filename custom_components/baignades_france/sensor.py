@@ -22,4 +22,4 @@ class BathingSites(CoordinatorEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
-        return {"sites": self.coordinator.data, "report_year": 2025}
+        return {"sites": self.coordinator.data, "report_year": self.coordinator.report_year}

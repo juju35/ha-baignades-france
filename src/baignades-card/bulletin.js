@@ -1,7 +1,7 @@
 import { escapeText, wave } from "./core.js";
 
 export function bulletinView(t, lang, date) {
-  const when = new Intl.DateTimeFormat(lang, { dateStyle: 'short', timeStyle: 'short' });
+  const when = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
   const stamp = (b) => (Number.isFinite(Date.parse(b?.checked)) ? when.format(new Date(b.checked)) : '—');
   const grade = (r) => (['good', 'poor', 'pending', 'fair'].includes(r?.grade) ? t[r.grade] : t.pending);
   const notices = (b) => (Array.isArray(b?.notices) ? b.notices : []);

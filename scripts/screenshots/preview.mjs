@@ -58,6 +58,12 @@ export async function preview(browser, mini, dark, width = 410, language = proce
         themes: { darkMode: dark },
         states: { 'sensor.baignades_france': { state: '5', attributes: { sites, report_year: 2025 } } },
       };
+      // As Home Assistant does: a new state object for the entity that changed.
+      window.update = () => {
+        const [[id, state]] = Object.entries(window.mock.states);
+        window.mock.states = { [id]: { ...state } };
+        window.card.hass = { ...window.mock };
+      };
       window.card = document.createElement(mini ? 'baignades-mini-card' : 'baignades-card');
       document.body.append(window.card);
       window.card.setConfig({ entity: 'sensor.baignades_france' });
