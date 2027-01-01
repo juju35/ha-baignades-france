@@ -1,4 +1,4 @@
-export const BAIGNADES_CARD_VERSION = '1.0.0';
+export const BAIGNADES_CARD_VERSION = '1.0.1';
 export const escapeText = (value) =>
   String(value ?? '—').replace(
     /[&<>"']/g,
