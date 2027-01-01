@@ -20,6 +20,7 @@ export default {
   "unavailable": "Nedostupno",
   "entity": "Senzor",
   "title": "Naslov",
+  "animations": "Animacije",
   "illustration_theme": "Ilustracija",
   "day": "Dan",
   "night": "Noć",

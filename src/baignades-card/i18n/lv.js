@@ -20,6 +20,7 @@ export default {
   "unavailable": "Nav pieejams",
   "entity": "Sensors",
   "title": "Virsraksts",
+  "animations": "Animācijas",
   "illustration_theme": "Ilustrācija",
   "day": "Diena",
   "night": "Nakts",

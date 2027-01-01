@@ -20,6 +20,7 @@ export default {
   "unavailable": "Μη διαθέσιμο",
   "entity": "Αισθητήρας",
   "title": "Τίτλος",
+  "animations": "Κινούμενα σχέδια",
   "illustration_theme": "Εικονογράφηση",
   "day": "Ημέρα",
   "night": "Νύχτα",

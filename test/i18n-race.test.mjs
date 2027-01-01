@@ -46,7 +46,7 @@ test('a failed language request recovers on both a card and its editor', async (
     await page.waitForFunction(
       () =>
         document.querySelector('baignades-card').shadowRoot.textContent.includes('Baignades à proximité') &&
-        document.querySelector('ha-form').schema[2].selector.select.options[2].label === 'Nuit',
+        document.querySelector('ha-form').schema.at(-1).selector.select.options[2].label === 'Nuit',
       null,
       { timeout: 6500 },
     );

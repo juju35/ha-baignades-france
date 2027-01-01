@@ -20,6 +20,7 @@ export default {
   "unavailable": "Nedostupné",
   "entity": "Senzor",
   "title": "Názov",
+  "animations": "Animácie",
   "illustration_theme": "Ilustrácia",
   "day": "Deň",
   "night": "Noc",

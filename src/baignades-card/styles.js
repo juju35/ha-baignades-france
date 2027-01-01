@@ -44,6 +44,16 @@ header:has(.zoom)>span{right:34px}
 header div{flex:0 1 auto;max-width:calc(100% - 262px)}
 header b,header small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
 header small{display:block;font-size:12px}
+.flag{transform-origin:283px 25px}.boat{transform-origin:0 22px}
+@media(prefers-reduced-motion:no-preference){
+  .flag{animation:bf-flag 1.5s ease-in-out infinite}
+  .boat{animation:bf-boat 3s ease-in-out infinite}
+  .rip{animation:bf-rip 9s linear infinite}
+}
+@keyframes bf-flag{0%,100%{transform:none}25%{transform:skewY(5deg) scaleX(.93)}50%{transform:skewY(-3deg) scaleX(1.03)}75%{transform:skewY(3deg) scaleX(.96)}}
+@keyframes bf-boat{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(1px)}}
+/* 81 px: the width of the pattern, so that the loop has no seam. */
+@keyframes bf-rip{to{transform:translateX(81px)}}
 @container(max-width:430px){
   header .sea{width:calc(100% + 44px)}
   header div{max-width:calc(100% - 218px)}

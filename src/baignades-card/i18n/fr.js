@@ -20,6 +20,7 @@ export default {
   "unavailable": "Indisponible",
   "entity": "Capteur",
   "title": "Titre",
+  "animations": "Animations",
   "illustration_theme": "Illustration",
   "day": "Jour",
   "night": "Nuit",

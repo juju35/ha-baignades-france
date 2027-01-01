@@ -34,10 +34,11 @@ export class BaignadesEditor extends HTMLElement {
       this.form.schema = [
         { name: 'entity', selector: { entity: { domain: 'sensor', integration: 'baignades_france' } } },
         { name: 'title', selector: { text: {} } },
+        { name: 'animations', selector: { boolean: {} } },
         { name: 'illustration_theme', selector: { select: { options } } },
       ];
     }
     this.form.hass = this._hass;
-    this.form.data = { illustration_theme: 'auto', ...this.config };
+    this.form.data = { animations: true, illustration_theme: 'auto', ...this.config };
   }
 }
