@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from homeassistant import config_entries
 
-from custom_components.baignades_france.const import DOMAIN
+from custom_components.baignades_france.const import DOMAIN, VERSION
 from custom_components.baignades_france.diagnostics import async_get_config_entry_diagnostics
 
 from .test_reports import data
@@ -26,7 +26,7 @@ async def test_flow(hass, enable_custom_integrations):
         state = hass.states.get("sensor.baignades_france")
         assert state.state == "1"
         assert state.attributes["sites"][0]["name"] == "Lake"
-        assert await async_get_config_entry_diagnostics(hass, entry) == {"version": "1.0.0", "success": True}
+        assert await async_get_config_entry_diagnostics(hass, entry) == {"version": VERSION, "success": True}
         assert await hass.config_entries.async_unload(entry.entry_id)
 
 
