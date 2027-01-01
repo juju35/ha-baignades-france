@@ -20,6 +20,7 @@ export default {
   "unavailable": "Nem érhető el",
   "entity": "Érzékelő",
   "title": "Cím",
+  "animations": "Animációk",
   "illustration_theme": "Illusztráció",
   "day": "Nappal",
   "night": "Éjszaka",

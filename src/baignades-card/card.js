@@ -4,6 +4,11 @@ import { escapeText, wave, expand, collapse } from "./core.js";
 import { scene } from "./scene.js";
 import { styles } from "./styles.js";
 
+// A header written again goes on moving from where it was: every loop counts from the same instant, that of the page.
+const keepLoops = (root) => {
+  for (const run of root.getAnimations?.() ?? []) if (run.effect.getTiming().iterations === Infinity) run.startTime = 0;
+};
+
 export class BaignadesCard extends HTMLElement {
   static getConfigElement() {
     return document.createElement('baignades-card-editor');
@@ -204,6 +209,7 @@ export class BaignadesCard extends HTMLElement {
     this.last = html;
     const focused = this.shadowRoot.activeElement;
     this.hostCard.innerHTML = html;
+    keepLoops(this.shadowRoot);
     const list = this.hostCard.querySelector('.list');
     if (list) list.scrollTop = scroll || 0;
     if (focused) this.focusAgain(focused, site);

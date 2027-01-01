@@ -64,16 +64,16 @@ export function scene(night, warning, mini = false) {
   <circle cx="206" cy="15" r="12" fill="${c('#ffe08a', '#fff3ce')}"/>
   <path d="M-770 31H40Q68 46 109 33T210 47Q240 36 274 45T360 38T450 34T535 45L860 30V57H-770Z" fill="${c('#80a8af', '#424975')}"/>
   <path d="M-770 36L50 40L103 34L165 50L230 47L270 55L375 44L433 32L535 46H860V58H-770Z" fill="${c('#417f80', '#273c5c')}"/>
-  <rect x="-770" y="51" width="1200" height="39" fill="url(#sea)"/><rect x="-770" y="51" width="1200" height="39" fill="url(#ripple)"/>
+  <rect x="-770" y="51" width="1200" height="39" fill="url(#sea)"/><rect class="rip" x="-851" y="51" width="1362" height="39" fill="url(#ripple)"/>
   <path d="M195 53h21m-18 4h14m-20 4h27m-21 4h14m-17 3h20" stroke="#ffe6aa" opacity=".8" stroke-width="1.6"/>
-  <g transform="translate(341 33)"><path d="M0 20V-6" stroke="#3b5267"/><path d="M-2-5L-17 16H-2Z" fill="${white}"/><path d="M2 0L13 16H2Z" fill="${roof}"/><path d="M-20 18h37l-6 5h-26z" fill="#1e405b"/><path d="M-15 24h27" stroke="#a9eee3"/></g>
+  <g transform="translate(341 33)"><g class="boat"><path d="M0 20V-6" stroke="#3b5267"/><path d="M-2-5L-17 16H-2Z" fill="${white}"/><path d="M2 0L13 16H2Z" fill="${roof}"/><path d="M-20 18h37l-6 5h-26z" fill="#1e405b"/><path d="M-15 24h27" stroke="#a9eee3"/></g></g>
   <path d="M-770 63H36Q82 51 142 62T246 76T405 67L610 63H860V90H-770Z" fill="url(#beach)" stroke="${white}" stroke-width="2"/>
   <ellipse cx="250" cy="75" rx="48" ry="3" fill="#513334" opacity=".32"/>
   ${mini ? hut : tower}
   <path d="M282 77V18" stroke="#69453b" stroke-width="3"/><path d="M281 76V18" stroke="#ffdfa1"/>
-  <path d="M283 19c12-5 17 6 31 1l-5 9 5 7c-14 5-19-6-31-1z" fill="${warning ? '#e12637' : '#64738b'}"/>
+  <g class="flag"><path d="M283 19c12-5 17 6 31 1l-5 9 5 7c-14 5-19-6-31-1z" fill="${warning ? '#e12637' : '#64738b'}"/>
   <path d="M283 20c12-5 17 6 30 1" stroke="#fff" opacity=".6" fill="none"/>
-  ${warning ? '<path d="M296 22v7m0 1v2" stroke="#fff" stroke-width="2.4"/>' : ''}
+  ${warning ? '<path d="M296 22v7m0 1v2" stroke="#fff" stroke-width="2.4"/>' : ''}</g>
   <g transform="translate(387 65) rotate(12)"><path d="M0 13v-42" stroke="#765345" stroke-width="2"/><path d="M-30-10Q0-45 30-10Z" fill="${roof}"/><path d="M-19-10Q-9-28 0-27Q9-28 19-10H8L0-27L-8-10Z" fill="${white}"/><path d="M-30-10h60" stroke="${shade}" stroke-width="2"/></g>
   ${repeatArt(8, (i) => `<g transform="translate(${(i < 4 ? 196 : 352) + i * 9} ${79 + (i % 3) * 3})"><path d="M0 0q1-11-8-16Q1-12 1-3Q4-17 9-17Q3-7 3 0" fill="${c('#54744e', '#23454d')}"/><path d="M1 0Q-1-12-5-23" stroke="${c('#a2ae54', '#518276')}" stroke-width="2" fill="none"/></g>`)}
   <path d="M-770 84H860V90H-770Z" fill="${c('#d7a268', '#41425d')}"/><path d="M-770 84H860V90H-770Z" fill="url(#sand)"/><path d="M-770 84H860" stroke="${white}" opacity=".72"/>

@@ -20,6 +20,7 @@ export default {
   "unavailable": "Indisponibil",
   "entity": "Senzor",
   "title": "Titlu",
+  "animations": "Animații",
   "illustration_theme": "Ilustrație",
   "day": "Zi",
   "night": "Noapte",

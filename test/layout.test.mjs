@@ -100,7 +100,7 @@ test('100 unchanged updates, delayed slots, editor and page scroll', async () =>
           host === root.querySelector('ha-card'),
           first !== root.querySelector('.tile'),
           top > 0 && window.scrollY === top,
-          form.schema[2].selector.select.options[2].label,
+          form.schema.at(-1).selector.select.options[2].label,
         ];
       });
       assert.deepEqual(result, [0, true, true, true, true, 'Nuit']);

@@ -20,6 +20,7 @@ export default {
   "unavailable": "Indisponível",
   "entity": "Sensor",
   "title": "Título",
+  "animations": "Animações",
   "illustration_theme": "Ilustração",
   "day": "Dia",
   "night": "Noite",

@@ -20,6 +20,7 @@ export default {
   "unavailable": "Недоступно",
   "entity": "Датчик",
   "title": "Заголовок",
+  "animations": "Анімації",
   "illustration_theme": "Ілюстрація",
   "day": "День",
   "night": "Ніч",

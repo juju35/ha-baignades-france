@@ -20,6 +20,7 @@ export default {
   "unavailable": "Недоступно",
   "entity": "Сензор",
   "title": "Наслов",
+  "animations": "Анимације",
   "illustration_theme": "Илустрација",
   "day": "Дан",
   "night": "Ноћ",

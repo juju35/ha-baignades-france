@@ -98,6 +98,7 @@ entity: sensor.baignades_france
 |---|---|---|---|
 | `entity` | First visible Baignades France sensor | Visual or YAML | both |
 | `title` | Localized heading | Visual or YAML | both |
+| `animations` | `true` | Visual or YAML. The flag flies, the boat rocks and the water shimmers. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them | both |
 | `illustration_theme` | Home Assistant theme | Visual or YAML, `auto`, `day` or `night` | both |
 
 ### Entities and diagnostics
@@ -120,6 +121,12 @@ The sensor counts up to five sites within 100 km. Its attributes hold the report
 
 <img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/mini.png" width="340" alt="mini">
 <img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/mini-dark.png" width="340" alt="mini-dark">
+
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/seaside.gif" alt="the flag flies, the boat rocks and the water shimmers, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-baignades-france/main/screenshots/seaside-dark.gif" alt="the flag flies, the boat rocks and the water shimmers, dark" width="380"> |
 
 ## How it works
 
